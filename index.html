@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Poppins:wght@700;800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="assets/theme.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -52,6 +53,7 @@
         <a class="nav-link is-active" href="index.html" aria-current="page">Inicio</a>
         <a class="nav-link" href="comoFunciona.html">Cómo funciona</a>
         <a class="nav-link" href="Beneficios.html">Beneficios</a>
+        <a class="nav-link" href="cobertura.html">Cobertura</a>
         <a class="nav-link" href="inforepartidor.html">Repartidores</a>
       </nav>
 
@@ -85,6 +87,7 @@
       <a class="drawer-link" href="index.html" aria-current="page">Inicio <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
       <a class="drawer-link" href="comoFunciona.html">Cómo funciona <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
       <a class="drawer-link" href="Beneficios.html">Beneficios <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="cobertura.html">Cobertura <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
       <a class="drawer-link" href="inforepartidor.html">Sé repartidor <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
     </nav>
 
@@ -513,6 +516,65 @@
       </div>
     </section>
 
+    <!-- COBERTURA -->
+    <section class="section-tight" id="cobertura">
+      <div class="container">
+        <div class="grid lg:grid-cols-[.92fr_1.08fr] gap-8 lg:gap-12 items-center">
+          <div class="reveal reveal-left">
+            <span class="launch-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              Cobertura
+            </span>
+            <h2 class="mt-5 text-[clamp(2rem,4.2vw,3.2rem)]">Primero Gaithersburg. Después, tu ciudad.</h2>
+            <p class="mt-4 text-muted text-[0.98rem] leading-relaxed max-w-lg">
+              Nuestra primera zona de reparto cubre Gaithersburg, Montgomery Village, Redland y North Potomac. Consulta el mapa y verifica si llegamos a tu ciudad.
+            </p>
+
+            <ul class="mt-6 space-y-3">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-brand/20 text-brand-deep grid place-items-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">check</span>
+                </span>
+                <span class="text-[0.9rem] font-medium">5 códigos postales activos desde el lanzamiento.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-brand/20 text-brand-deep grid place-items-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">check</span>
+                </span>
+                <span class="text-[0.9rem] font-medium">Rockville, Derwood y Germantown son las siguientes.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-brand/20 text-brand-deep grid place-items-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">check</span>
+                </span>
+                <span class="text-[0.9rem] font-medium">Puedes pedir tu zona desde la página de cobertura.</span>
+              </li>
+            </ul>
+
+            <div class="mt-7 flex flex-col sm:flex-row flex-wrap gap-3">
+              <a class="btn btn-dark" href="cobertura.html">
+                Ver mapa de cobertura
+                <span class="material-symbols-outlined arrow" aria-hidden="true" translate="no">arrow_forward</span>
+              </a>
+              <a class="btn btn-outline" href="cobertura.html#expansion">Próximas zonas</a>
+            </div>
+          </div>
+
+          <div class="map-shell reveal reveal-right">
+            <div class="coverage-map is-mini" data-coverage-map data-mini="true" role="img" aria-label="Mapa de la zona de reparto de Eat For Less en Gaithersburg, Maryland"></div>
+            <div class="map-legend" aria-hidden="true">
+              <span><span class="legend-swatch"></span> Zona activa</span>
+              <span><span class="legend-dot"></span> Ciudades</span>
+            </div>
+            <a class="map-overlay-link" href="cobertura.html">
+              Abrir mapa
+              <span class="material-symbols-outlined" aria-hidden="true" translate="no">open_in_full</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ -->
     <section class="section bg-white border-y border-line" id="faq">
       <div class="container grid lg:grid-cols-[0.82fr_1.18fr] gap-10 lg:gap-16">
@@ -675,6 +737,7 @@
               <li><a class="footer-link" href="index.html">Inicio</a></li>
               <li><a class="footer-link" href="comoFunciona.html">Cómo funciona</a></li>
               <li><a class="footer-link" href="Beneficios.html">Beneficios</a></li>
+              <li><a class="footer-link" href="cobertura.html">Cobertura</a></li>
               <li><a class="footer-link" href="marca.html">Nuestra marca</a></li>
             </ul>
           </div>
@@ -713,6 +776,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="assets/map.js" defer></script>
   <script src="assets/app.js" defer></script>
 </body>
 </html>

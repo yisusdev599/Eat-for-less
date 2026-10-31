@@ -1,0 +1,676 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Tienda oculta temporalmente: no enlazada desde el resto del sitio. -->
+  <title>Tienda del repartidor | Eat For Less</title>
+  <meta name="description" content="Equipamiento oficial para repartidores de Eat For Less: mochilas térmicas de entrega, gorras, camisetas y hoodies. Drop 01 disponible con el lanzamiento.">
+  <meta name="theme-color" content="#A4C516">
+  <meta property="og:title" content="Tienda del repartidor | Eat For Less">
+  <meta property="og:description" content="Mochilas térmicas, gorras y ropa de reparto oficial de Eat For Less. Drop 01 próximamente.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://eat-for-less.vercel.app/assets/logo.jpg">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Logo de Eat For Less">
+  <meta name="twitter:card" content="summary">  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/theme.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Poppins:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/theme.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Eat For Less, inicio">
+        <span class="brand-mark">
+          <img src="assets/logo.jpg" alt="Eat For Less" width="42" height="42">
+        </span>
+        <span class="brand-name">eat<span>for</span>less</span>
+      </a>
+
+      <nav class="nav-pill" aria-label="Navegación principal">
+        <a class="nav-link" href="index.html">Inicio</a>
+        <a class="nav-link" href="comoFunciona.html">Cómo funciona</a>
+        <a class="nav-link" href="Beneficios.html">Beneficios</a>
+        <a class="nav-link" href="cobertura.html">Cobertura</a>
+        <a class="nav-link" href="inforepartidor.html">Repartidores</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-icon" href="tienda.html" aria-current="page" aria-label="Tienda del repartidor">
+          <span class="material-symbols-outlined" aria-hidden="true" translate="no">shopping_bag</span>
+        </a>
+        <a class="btn btn-lime btn-sm header-cta" href="index.html#descargar">
+          <span class="btn-label">Descargar</span>
+          <span class="material-symbols-outlined" aria-hidden="true" translate="no">download</span>
+        </a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="material-symbols-outlined" aria-hidden="true" translate="no">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Menú móvil">
+    <div class="drawer-head">
+      <a class="brand" href="index.html" aria-label="Eat For Less, inicio">
+        <span class="brand-mark">
+          <img src="assets/logo.jpg" alt="" width="42" height="42">
+        </span>
+        <span class="brand-name">eat<span>for</span>less</span>
+      </a>
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Cerrar menú">
+        <span class="material-symbols-outlined" aria-hidden="true" translate="no">close</span>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Secciones">
+      <a class="drawer-link" href="index.html">Inicio <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="comoFunciona.html">Cómo funciona <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="Beneficios.html">Beneficios <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="cobertura.html">Cobertura <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="tienda.html" aria-current="page">Tienda del repartidor <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="inforepartidor.html">Sé repartidor <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+    </nav>
+
+    <div class="drawer-foot">
+      <div class="drawer-note">
+        <span class="material-symbols-outlined" aria-hidden="true" translate="no">redeem</span>
+        <span>Drop 01: mochilas térmicas, gorras y ropa de reparto. Acceso anticipado para repartidores.</span>
+      </div>
+      <a class="btn btn-lime btn-block" href="#lista">Sumarme a la lista</a>
+      <a class="btn btn-outline btn-block" href="index.html#descargar">Descargar app</a>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="glow glow-lime" style="width: 640px; height: 640px; top: -260px; left: -160px;"></div>
+      <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+
+      <div class="container relative">
+        <div class="grid lg:grid-cols-[1.02fr_.98fr] gap-10 lg:gap-14 items-center">
+          <div class="hero-copy">
+            <span class="launch-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              Tienda del repartidor · Drop 01
+            </span>
+
+            <h1 class="mt-6 text-[clamp(2.55rem,5.6vw,4.2rem)] leading-[1.02]">
+              Tu ruta, tu <span class="highlight">equipo</span>.
+            </h1>
+
+            <p class="mt-6 text-[1.02rem] md:text-lg text-muted max-w-[33rem] leading-relaxed">
+              Mochilas térmicas, gorras y ropa de trabajo para quienes reparten con Eat For Less. Resistentes, cómodas y con la identidad de la marca.
+            </p>
+
+            <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
+              <a class="btn btn-lime" href="#productos">
+                Ver equipamiento
+                <span class="material-symbols-outlined arrow" aria-hidden="true" translate="no">arrow_downward</span>
+              </a>
+              <a class="btn btn-outline" href="inforepartidor.html">Quiero ser repartidor</a>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.8rem] font-semibold text-ink-soft">
+              <span class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-brand-deep" aria-hidden="true" translate="no">thermostat</span>
+                Aislación para pedidos calientes
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-brand-deep" aria-hidden="true" translate="no">shield</span>
+                Materiales resistentes al uso diario
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-brand-deep" aria-hidden="true" translate="no">dark_mode</span>
+                Reflectivos para la noche
+              </span>
+            </div>
+          </div>
+
+          <div class="merch-hero-visual hero-media">
+            <span class="merch-sticker">
+              <span class="live-dot" aria-hidden="true"></span>
+              Equipo oficial
+            </span>
+
+            <svg viewBox="0 0 400 400" role="img" aria-label="Mochila térmica oficial de reparto de Eat For Less">
+              <circle cx="322" cy="78" r="92" fill="#a4c516" opacity="0.2"/>
+              <circle cx="82" cy="330" r="66" fill="#0e1a09" opacity="0.06"/>
+              <path d="M172 92 Q200 58 228 92" fill="none" stroke="#0e1a09" stroke-width="12" stroke-linecap="round"/>
+              <path d="M128 160 Q96 240 112 320" fill="none" stroke="#3d4a33" stroke-width="14" stroke-linecap="round" opacity="0.5"/>
+              <path d="M272 160 Q304 240 288 320" fill="none" stroke="#3d4a33" stroke-width="14" stroke-linecap="round" opacity="0.5"/>
+              <rect x="112" y="96" width="176" height="228" rx="42" fill="#a4c516" stroke="#8caa10" stroke-width="3"/>
+              <path d="M112 196 Q200 236 288 196 V150 Q288 112 250 112 H150 Q112 112 112 150 Z" fill="#8caa10"/>
+              <path d="M126 196 Q200 230 274 196" fill="none" stroke="#0e1a09" stroke-width="4" stroke-dasharray="6 5" opacity="0.7"/>
+              <text x="200" y="168" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="22" fill="#0e1a09" letter-spacing="-1">eatforless</text>
+              <rect x="146" y="232" width="108" height="64" rx="18" fill="#17240f"/>
+              <text x="200" y="262" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="9" fill="#a4c516" letter-spacing="2">ENTREGA</text>
+              <path d="M168 278 H232" stroke="#a4c516" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+              <path d="M128 216 V300" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+              <path d="M272 216 V300" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DROP BANNER -->
+    <div class="container">
+      <div class="drop-banner reveal">
+        <span class="material-symbols-outlined" aria-hidden="true" translate="no">redeem</span>
+        <span><strong>El Drop 01 abre con el lanzamiento de la app.</strong> Los repartidores registrados tienen acceso anticipado.</span>
+        <a class="btn btn-dark btn-sm ml-auto" href="inforepartidor.html">Quiero repartir</a>
+      </div>
+    </div>
+
+    <!-- PRODUCTOS -->
+    <section class="section" id="productos">
+      <div class="container">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div class="max-w-xl reveal">
+            <span class="launch-pill">Drop 01 · Repartidores</span>
+            <h2 class="mt-5 text-[clamp(2rem,4.2vw,3.2rem)]">Todo lo que necesitas en la ruta.</h2>
+            <p class="mt-4 text-muted text-[0.98rem] leading-relaxed">
+              Mochilas térmicas, ropa de trabajo y accesorios pensados para el reparto diario. Producción en series cortas para la primera generación de repartidores.
+            </p>
+          </div>
+          <span class="chip shrink-0 reveal">
+            <span class="material-symbols-outlined" aria-hidden="true" translate="no">inventory_2</span>
+            Stock limitado
+          </span>
+        </div>
+
+        <div class="product-grid mt-10">
+          <article class="product-card reveal">
+            <div class="product-visual">
+              <span class="product-flag"><span class="tag-dot"></span> Más pedida</span>
+              <svg viewBox="0 0 400 400" role="img" aria-label="Mochila térmica de reparto de 40 litros">
+                <circle cx="326" cy="72" r="88" fill="#a4c516" opacity="0.16"/>
+                <circle cx="78" cy="326" r="60" fill="#0e1a09" opacity="0.05"/>
+                <path d="M172 96 Q200 62 228 96" fill="none" stroke="#0e1a09" stroke-width="12" stroke-linecap="round"/>
+                <path d="M130 162 Q100 240 116 320" fill="none" stroke="#3d4a33" stroke-width="13" stroke-linecap="round" opacity="0.45"/>
+                <path d="M270 162 Q300 240 284 320" fill="none" stroke="#3d4a33" stroke-width="13" stroke-linecap="round" opacity="0.45"/>
+                <rect x="114" y="100" width="172" height="224" rx="40" fill="#a4c516" stroke="#8caa10" stroke-width="3"/>
+                <path d="M114 198 Q200 238 286 198 V152 Q286 116 248 116 H152 Q114 116 114 152 Z" fill="#8caa10"/>
+                <path d="M128 198 Q200 232 272 198" fill="none" stroke="#0e1a09" stroke-width="4" stroke-dasharray="6 5" opacity="0.65"/>
+                <text x="200" y="172" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="21" fill="#0e1a09" letter-spacing="-1">eatforless</text>
+                <rect x="150" y="238" width="100" height="58" rx="16" fill="#17240f"/>
+                <text x="200" y="265" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="8" fill="#a4c516" letter-spacing="2">40 L · TÉRMICA</text>
+                <path d="M170 280 H230" stroke="#a4c516" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+                <path d="M130 214 V300" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+                <path d="M270 214 V300" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Mochila térmica</span>
+              <h3 class="product-name">Delivery Pack 40 L</h3>
+              <p class="product-desc">Aislación de doble capa, base impermeable y compartimentos para bebidas. Mantiene la comida caliente hasta 90 minutos.</p>
+              <div class="product-foot">
+                <div class="product-price">$89 <small>USD</small></div>
+                <div class="size-row" aria-label="Capacidad">
+                  <span class="size-chip">40 litros</span>
+                </div>
+                <button class="btn btn-outline btn-block btn-sm" type="button" data-merch="La mochila térmica Delivery Pack 40 L">
+                  Avísame
+                  <span class="material-symbols-outlined" aria-hidden="true" translate="no">notifications</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="--delay: 70ms">
+            <div class="product-visual">
+              <span class="product-flag"><span class="tag-dot"></span> Drop 01</span>
+              <svg viewBox="0 0 400 400" role="img" aria-label="Mochila térmica compacta de 22 litros">
+                <circle cx="88" cy="86" r="84" fill="#a4c516" opacity="0.18"/>
+                <path d="M178 112 Q200 86 222 112" fill="none" stroke="#0e1a09" stroke-width="10" stroke-linecap="round"/>
+                <rect x="134" y="118" width="132" height="186" rx="34" fill="#17240f" stroke="#0e1a09" stroke-width="3"/>
+                <path d="M134 200 Q200 232 266 200 V166 Q266 134 234 134 H166 Q134 134 134 166 Z" fill="#0e1a09"/>
+                <path d="M146 200 Q200 228 254 200" fill="none" stroke="#a4c516" stroke-width="4" stroke-dasharray="6 5" opacity="0.8"/>
+                <text x="200" y="180" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="18" fill="#a4c516" letter-spacing="-0.8">eatforless</text>
+                <rect x="158" y="236" width="84" height="44" rx="13" fill="#a4c516"/>
+                <text x="200" y="262" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="9" fill="#0e1a09" letter-spacing="1.5">22 L</text>
+                <path d="M146 214 V284" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+                <path d="M254 214 V284" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Mochila térmica</span>
+              <h3 class="product-name">City Pack 22 L</h3>
+              <p class="product-desc">Formato compacto para pedidos chicos. Correas acolchadas, bolsillo para el teléfono y cierre magnético.</p>
+              <div class="product-foot">
+                <div class="product-price">$59 <small>USD</small></div>
+                <div class="size-row" aria-label="Capacidad">
+                  <span class="size-chip">22 litros</span>
+                </div>
+                <button class="btn btn-outline btn-block btn-sm" type="button" data-merch="La mochila térmica City Pack 22 L">
+                  Avísame
+                  <span class="material-symbols-outlined" aria-hidden="true" translate="no">notifications</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="--delay: 140ms">
+            <div class="product-visual">
+              <span class="product-flag"><span class="tag-dot"></span> Drop 01</span>
+              <svg viewBox="0 0 400 400" role="img" aria-label="Gorra oficial del repartidor en color lima">
+                <circle cx="322" cy="306" r="92" fill="#0e1a09" opacity="0.06"/>
+                <ellipse cx="200" cy="242" rx="104" ry="30" fill="#0e1a09"/>
+                <path d="M110 238 Q110 136 200 136 Q290 136 290 238 Z" fill="#a4c516" stroke="#8caa10" stroke-width="3"/>
+                <path d="M200 136 V238" stroke="#8caa10" stroke-width="3"/>
+                <path d="M154 150 Q168 190 162 238" stroke="#8caa10" stroke-width="3" fill="none"/>
+                <path d="M246 150 Q232 190 238 238" stroke="#8caa10" stroke-width="3" fill="none"/>
+                <circle cx="200" cy="136" r="8" fill="#0e1a09"/>
+                <text x="200" y="208" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="20" fill="#0e1a09" letter-spacing="-1">eatforless</text>
+                <text x="200" y="226" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="7" fill="#3d4a33" letter-spacing="1.6">REPARTIDOR</text>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Gorra</span>
+              <h3 class="product-name">Route Cap</h3>
+              <p class="product-desc">Seis paneles, bordado frontal y cierre ajustable. Talla única, cómoda incluso bajo el casco.</p>
+              <div class="product-foot">
+                <div class="product-price">$22 <small>USD</small></div>
+                <div class="size-row" aria-label="Talla disponible">
+                  <span class="size-chip">Talla única</span>
+                </div>
+                <button class="btn btn-outline btn-block btn-sm" type="button" data-merch="La gorra Route Cap">
+                  Avísame
+                  <span class="material-symbols-outlined" aria-hidden="true" translate="no">notifications</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal">
+            <div class="product-visual">
+              <span class="product-flag"><span class="tag-dot"></span> Drop 01</span>
+              <svg viewBox="0 0 400 400" role="img" aria-label="Camiseta técnica de reparto con detalles reflectivos">
+                <circle cx="326" cy="72" r="88" fill="#a4c516" opacity="0.2"/>
+                <circle cx="84" cy="330" r="58" fill="#0e1a09" opacity="0.04"/>
+                <path d="M158 84 L96 114 L118 172 L152 160 L152 320 Q152 332 164 332 L236 332 Q248 332 248 320 L248 160 L282 172 L304 114 L242 84 A58 58 0 0 1 158 84 Z" fill="#e6eed6" stroke="#a9bd82" stroke-width="4"/>
+                <path d="M158 84 A58 58 0 0 0 242 84 L236 96 A46 46 0 0 1 164 96 Z" fill="#d5e2bd" stroke="#a9bd82" stroke-width="2"/>
+                <path d="M152 160 L142 178" stroke="#a9bd82" stroke-width="3"/>
+                <path d="M248 160 L258 178" stroke="#a9bd82" stroke-width="3"/>
+                <text x="200" y="220" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="24" fill="#0e1a09" letter-spacing="-1">eatforless</text>
+                <text x="200" y="244" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="9" fill="#52680d" letter-spacing="2">EQUIPO DE RUTA</text>
+                <path d="M164 268 H236" stroke="#5f7d1c" stroke-width="4" stroke-linecap="round"/>
+                <path d="M132 152 L146 158" stroke="#5f7d1c" stroke-width="5" stroke-linecap="round"/>
+                <path d="M268 152 L254 158" stroke="#5f7d1c" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Camiseta técnica</span>
+              <h3 class="product-name">Dry-Fit Reparto</h3>
+              <p class="product-desc">Tela técnica transpirable con logo reflectivo. Seca rápido y no se pega con el calor del mediodía.</p>
+              <div class="product-foot">
+                <div class="product-price">$24 <small>USD</small></div>
+                <div class="size-row" aria-label="Tallas disponibles">
+                  <span class="size-chip">S</span>
+                  <span class="size-chip">M</span>
+                  <span class="size-chip">L</span>
+                  <span class="size-chip">XL</span>
+                  <span class="size-chip">XXL</span>
+                </div>
+                <button class="btn btn-outline btn-block btn-sm" type="button" data-merch="La camiseta Dry-Fit Reparto">
+                  Avísame
+                  <span class="material-symbols-outlined" aria-hidden="true" translate="no">notifications</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="--delay: 70ms">
+            <div class="product-visual">
+              <span class="product-flag"><span class="tag-dot"></span> Drop 01</span>
+              <svg viewBox="0 0 400 400" role="img" aria-label="Hoodie de reparto negro con logo lima">
+                <circle cx="76" cy="86" r="86" fill="#a4c516" opacity="0.18"/>
+                <path d="M150 98 L92 132 L116 200 L150 186 L150 326 Q150 340 164 340 L236 340 Q250 340 250 326 L250 186 L284 200 L308 132 L250 98 Z" fill="#1a2812" stroke="#33422a" stroke-width="3"/>
+                <path d="M150 98 Q200 154 250 98 Q240 72 200 72 Q160 72 150 98 Z" fill="#0e1a09" stroke="#33422a" stroke-width="3"/>
+                <path d="M166 90 Q200 126 234 90" fill="none" stroke="#46583a" stroke-width="2"/>
+                <path d="M184 134 L180 178" stroke="#a4c516" stroke-width="4" stroke-linecap="round"/>
+                <path d="M216 134 L220 178" stroke="#a4c516" stroke-width="4" stroke-linecap="round"/>
+                <path d="M200 196 V214" stroke="#a4c516" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+                <text x="200" y="238" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="22" fill="#a4c516" letter-spacing="-1">eatforless</text>
+                <text x="200" y="260" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="9" fill="#ffffff" opacity="0.5" letter-spacing="2">TURNO NOCHE</text>
+                <path d="M164 282 Q200 272 236 282 V312 Q200 322 164 312 Z" fill="#0e1a09" fill-opacity="0.55" stroke="#a4c516" stroke-opacity="0.35" stroke-width="2"/>
+                <path d="M150 326 H250" stroke="#a4c516" stroke-width="3" opacity="0.4"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Hoodie de trabajo</span>
+              <h3 class="product-name">Night Shift Hoodie</h3>
+              <p class="product-desc">Fleece cepillado de 350 g con bolsillo para el teléfono. Para turnos de noche y mañanas frías.</p>
+              <div class="product-foot">
+                <div class="product-price">$48 <small>USD</small></div>
+                <div class="size-row" aria-label="Tallas disponibles">
+                  <span class="size-chip">S</span>
+                  <span class="size-chip">M</span>
+                  <span class="size-chip">L</span>
+                  <span class="size-chip">XL</span>
+                  <span class="size-chip">XXL</span>
+                </div>
+                <button class="btn btn-outline btn-block btn-sm" type="button" data-merch="El hoodie Night Shift">
+                  Avísame
+                  <span class="material-symbols-outlined" aria-hidden="true" translate="no">notifications</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="--delay: 140ms">
+            <div class="product-visual">
+              <span class="product-flag"><span class="tag-dot"></span> Drop 01</span>
+              <svg viewBox="0 0 400 400" role="img" aria-label="Campera impermeable para reparto">
+                <circle cx="322" cy="86" r="86" fill="#a4c516" opacity="0.18"/>
+                <path d="M150 102 L98 134 L116 198 L150 184 L150 324 Q150 338 164 338 L236 338 Q250 338 250 324 L250 184 L284 198 L302 134 L250 102 Z" fill="#1a2812" stroke="#33422a" stroke-width="3"/>
+                <path d="M150 102 Q200 150 250 102 Q240 76 200 76 Q160 76 150 102 Z" fill="#0e1a09" stroke="#33422a" stroke-width="3"/>
+                <path d="M168 94 Q200 128 232 94" fill="none" stroke="#46583a" stroke-width="2"/>
+                <path d="M200 128 V326" stroke="#a4c516" stroke-width="4"/>
+                <path d="M200 128 V326" stroke="#0e1a09" stroke-width="1.5" stroke-dasharray="3 5"/>
+                <path d="M188 128 V326" stroke="#ffffff" stroke-width="1.5" opacity="0.18"/>
+                <path d="M170 214 L178 238" stroke="#a4c516" stroke-width="3" stroke-linecap="round"/>
+                <path d="M230 214 L222 238" stroke="#a4c516" stroke-width="3" stroke-linecap="round"/>
+                <text x="200" y="284" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="16" fill="#a4c516" letter-spacing="-0.6">eatforless</text>
+                <path d="M120 170 L138 178" stroke="#a4c516" stroke-width="5" stroke-linecap="round"/>
+                <path d="M280 170 L262 178" stroke="#a4c516" stroke-width="5" stroke-linecap="round"/>
+                <path d="M150 324 H250" stroke="#a4c516" stroke-width="3" opacity="0.4"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Campera impermeable</span>
+              <h3 class="product-name">Storm Shell</h3>
+              <p class="product-desc">Costuras selladas, capucha ajustable y bolsillos con cierre. Se guarda en su propio bolsillo.</p>
+              <div class="product-foot">
+                <div class="product-price">$42 <small>USD</small></div>
+                <div class="size-row" aria-label="Tallas disponibles">
+                  <span class="size-chip">S</span>
+                  <span class="size-chip">M</span>
+                  <span class="size-chip">L</span>
+                  <span class="size-chip">XL</span>
+                </div>
+                <button class="btn btn-outline btn-block btn-sm" type="button" data-merch="La campera Storm Shell">
+                  Avísame
+                  <span class="material-symbols-outlined" aria-hidden="true" translate="no">notifications</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERKS -->
+    <section class="section-tight bg-white border-y border-line">
+      <div class="container">
+        <div class="merch-perks">
+          <div class="merch-perk reveal">
+            <span class="material-symbols-outlined" aria-hidden="true" translate="no">thermostat</span>
+            <div>
+              <p class="text-[0.88rem] font-bold">Pensado para la ruta</p>
+              <p class="mt-1 text-[0.76rem] leading-relaxed text-muted">Aislación térmica, base impermeable y costuras reforzadas para el uso diario.</p>
+            </div>
+          </div>
+          <div class="merch-perk reveal" style="--delay: 80ms">
+            <span class="material-symbols-outlined" aria-hidden="true" translate="no">dark_mode</span>
+            <div>
+              <p class="text-[0.88rem] font-bold">Visible de noche</p>
+              <p class="mt-1 text-[0.76rem] leading-relaxed text-muted">Detalles reflectantes en mochilas y prendas para los turnos después del atardecer.</p>
+            </div>
+          </div>
+          <div class="merch-perk reveal" style="--delay: 160ms">
+            <span class="material-symbols-outlined" aria-hidden="true" translate="no">badge</span>
+            <div>
+              <p class="text-[0.88rem] font-bold">Acceso anticipado</p>
+              <p class="mt-1 text-[0.76rem] leading-relaxed text-muted">Los repartidores registrados compran primero y reciben envío local en Gaithersburg.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTA + FAQ -->
+    <section class="section" id="lista">
+      <div class="container grid lg:grid-cols-[.95fr_1.05fr] gap-10 lg:gap-14 items-start">
+        <div class="reveal reveal-left">
+          <span class="launch-pill">Repartidores</span>
+          <h2 class="mt-5 text-[clamp(2rem,4.2vw,3.2rem)]">Entra antes del primer turno.</h2>
+          <p class="mt-4 text-muted text-[0.98rem] leading-relaxed max-w-lg">
+            El Drop 01 abre junto con la app. Si ya te registraste como repartidor, tienes acceso anticipado, envío local y precios de lanzamiento.
+          </p>
+
+          <div class="card p-6 md:p-7 mt-7">
+            <div class="flex items-center gap-3">
+              <span class="w-11 h-11 rounded-2xl bg-brand text-ink grid place-items-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true" translate="no">mark_email_unread</span>
+              </span>
+              <div>
+                <p class="text-sm font-bold">Acceso anticipado para repartidores</p>
+                <p class="text-[0.7rem] text-muted">Solo novedades del drop</p>
+              </div>
+            </div>
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+              <a class="btn btn-dark flex-1" href="mailto:soporte@eatforless.com?subject=Acceso%20anticipado%20al%20Drop%2001%20de%20repartidores&amp;body=Hola%2C%20quiero%20acceso%20anticipado%20al%20Drop%2001%20de%20repartidores.%0A%0ANombre%3A%0ACiudad%3A%0ATalla%3A%0AMe%20interesa%3A%20mochila%20%2F%20ropa%20%2F%20gorra">
+                Sumarme a la lista
+                <span class="material-symbols-outlined" aria-hidden="true" translate="no">mail</span>
+              </a>
+              <a class="btn btn-outline" href="inforepartidor.html">Quiero ser repartidor</a>
+            </div>
+            <p class="mt-3 text-[0.68rem] text-muted">Sin spam. Te avisamos cuando la tienda esté abierta.</p>
+          </div>
+        </div>
+
+        <div class="reveal reveal-right">
+          <div class="accordion" data-accordion-group>
+            <div class="accordion-item is-open" data-accordion>
+              <button class="accordion-trigger" type="button" aria-expanded="true" aria-controls="shop-1">
+                ¿Quién puede comprar?
+                <span class="accordion-icon" aria-hidden="true"><span class="material-symbols-outlined" translate="no">add</span></span>
+              </button>
+              <div class="accordion-panel" id="shop-1">
+                <div>
+                  <p class="accordion-content">Al abrir, los repartidores registrados en Eat For Less tienen acceso anticipado. Después queda disponible para cualquier repartidor de la zona.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item" data-accordion>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="shop-2">
+                ¿La mochila térmica es obligatoria?
+                <span class="accordion-icon" aria-hidden="true"><span class="material-symbols-outlined" translate="no">add</span></span>
+              </button>
+              <div class="accordion-panel" id="shop-2" hidden>
+                <div>
+                  <p class="accordion-content">No. No es un requisito para repartir, pero sí la recomendamos: mantiene la temperatura del pedido y lo protege durante el trayecto.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item" data-accordion>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="shop-3">
+                ¿Cómo funciona el envío?
+                <span class="accordion-icon" aria-hidden="true"><span class="material-symbols-outlined" translate="no">add</span></span>
+              </button>
+              <div class="accordion-panel" id="shop-3" hidden>
+                <div>
+                  <p class="accordion-content">En Gaithersburg y alrededores entregamos a domicilio en 48 a 72 horas. Para el resto de Estados Unidos habilitamos envío nacional después del drop.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item" data-accordion>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="shop-4">
+                ¿Puedo cambiar la talla?
+                <span class="accordion-icon" aria-hidden="true"><span class="material-symbols-outlined" translate="no">add</span></span>
+              </button>
+              <div class="accordion-panel" id="shop-4" hidden>
+                <div>
+                  <p class="accordion-content">Sí. Aceptamos cambios de talla dentro de los 14 días posteriores a la entrega, siempre que la prenda esté sin usar y con la etiqueta.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-line bg-surface p-5">
+            <p class="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-muted">Dudas de la tienda</p>
+            <a class="mt-2 inline-flex items-center gap-2 font-bold text-ink hover:text-brand-deep transition-colors" href="mailto:soporte@eatforless.com?subject=Consulta%20sobre%20la%20tienda%20oficial">
+              <span class="material-symbols-outlined text-[19px] text-brand-deep" aria-hidden="true" translate="no">mail</span>
+              soporte@eatforless.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="relative overflow-hidden rounded-[36px] bg-brand p-7 sm:p-10 md:p-14 reveal">
+          <div class="absolute -right-16 -top-20 w-72 h-72 rounded-full bg-white/20 blur-2xl pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute -left-14 -bottom-24 w-80 h-80 rounded-full bg-ink/10 blur-2xl pointer-events-none" aria-hidden="true"></div>
+
+          <div class="grid lg:grid-cols-2 gap-10 items-center relative">
+            <div>
+              <span class="inline-flex items-center gap-2 rounded-full bg-ink/10 px-4 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink">
+                <span class="live-dot" aria-hidden="true"></span>
+                Drop 01
+              </span>
+              <h2 class="mt-5 text-[clamp(2.1rem,4.6vw,3.4rem)] text-ink">Equípate antes del primer pedido.</h2>
+              <p class="mt-4 max-w-lg text-[0.98rem] leading-relaxed text-ink/70">
+                Súmate como repartidor y accede al Drop 01 con envío local, tallas confirmadas y precios de lanzamiento.
+              </p>
+              <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                <a class="btn btn-dark" href="inforepartidor.html">
+                  Quiero ser repartidor
+                  <span class="material-symbols-outlined arrow" aria-hidden="true" translate="no">arrow_forward</span>
+                </a>
+                <a class="btn btn-outline" href="#productos">Volver al equipamiento</a>
+              </div>
+            </div>
+
+            <div class="rounded-3xl bg-ink p-6 md:p-7 text-white shadow-lg">
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-2xl bg-brand text-ink grid place-items-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true" translate="no">shopping_bag</span>
+                </span>
+                <div>
+                  <p class="text-sm font-bold">Tienda del repartidor</p>
+                  <p class="text-[0.7rem] text-white/55">Abre con el lanzamiento</p>
+                </div>
+              </div>
+              <div class="mt-6 space-y-3">
+                <div class="flex items-center gap-3 text-[0.82rem] text-white/75">
+                  <span class="material-symbols-outlined text-[18px] text-brand" aria-hidden="true" translate="no">check_circle</span>
+                  Mochilas térmicas de 22 y 40 L
+                </div>
+                <div class="flex items-center gap-3 text-[0.82rem] text-white/75">
+                  <span class="material-symbols-outlined text-[18px] text-brand" aria-hidden="true" translate="no">check_circle</span>
+                  Ropa técnica y reflectivos
+                </div>
+                <div class="flex items-center gap-3 text-[0.82rem] text-white/75">
+                  <span class="material-symbols-outlined text-[18px] text-brand" aria-hidden="true" translate="no">check_circle</span>
+                  Envío local en Gaithersburg
+                </div>
+              </div>
+              <div class="mt-6 h-px bg-white/10"></div>
+              <p class="mt-4 text-[0.72rem] text-white/45">Precios y tallas finales se confirman al abrir.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14">
+        <div class="md:col-span-5 footer-brand">
+          <a class="brand" href="index.html" aria-label="Eat For Less, inicio">
+            <span class="brand-mark">
+              <img src="assets/logo.jpg" alt="" width="42" height="42">
+            </span>
+            <span class="brand-name">eat<span>for</span>less</span>
+          </a>
+          <p class="mt-4 max-w-sm text-[0.85rem] leading-relaxed text-white/55">
+            La plataforma de entrega gastronómica que conecta clientes, restaurantes y repartidores locales de forma justa y eficiente.
+          </p>
+          <div class="mt-6 flex items-center gap-2.5">
+            <button class="footer-social" type="button" data-share aria-label="Compartir Eat For Less">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true" translate="no">share</span>
+            </button>
+            <a class="footer-social" href="mailto:soporte@eatforless.com" aria-label="Escribir a Eat For Less">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true" translate="no">mail</span>
+            </a>
+          </div>
+          <span class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[0.68rem] font-semibold text-white/60">
+            <span class="live-dot" aria-hidden="true"></span>
+            Drop 01 para repartidores
+          </span>
+        </div>
+
+        <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+          <div>
+            <h2 class="footer-title">Navegación</h2>
+            <ul class="space-y-3">
+              <li><a class="footer-link" href="index.html">Inicio</a></li>
+              <li><a class="footer-link" href="comoFunciona.html">Cómo funciona</a></li>
+              <li><a class="footer-link" href="Beneficios.html">Beneficios</a></li>
+              <li><a class="footer-link" href="cobertura.html">Cobertura</a></li>
+              <li><a class="footer-link" href="tienda.html">Tienda del repartidor</a></li>
+              <li><a class="footer-link" href="marca.html">Nuestra marca</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-title">Únete</h2>
+            <ul class="space-y-3">
+              <li><a class="footer-link" href="inforepartidor.html">Sé repartidor</a></li>
+              <li><a class="footer-link" href="index.html#restaurantes">Restaurante aliado</a></li>
+              <li><a class="footer-link" href="mailto:soporte@eatforless.com?subject=Quiero%20ser%20de%20los%20primeros">Lista de lanzamiento</a></li>
+            </ul>
+          </div>
+
+          <div class="col-span-2 sm:col-span-1">
+            <h2 class="footer-title">Soporte</h2>
+            <ul class="space-y-3">
+              <li><a class="footer-link" href="index.html#faq">Preguntas frecuentes</a></li>
+              <li><a class="footer-link" href="mailto:soporte@eatforless.com">Contacto</a></li>
+              <li><a class="footer-link" href="legal.html#terminos">Términos y condiciones</a></li>
+              <li><a class="footer-link" href="legal.html#privacidad">Privacidad</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <p class="text-[0.72rem] text-white/40">© <span data-year>2026</span> Eat For Less. Todos los derechos reservados.</p>
+        <p class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-brand">Come más. Paga menos.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Volver arriba">
+    <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_upward</span>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

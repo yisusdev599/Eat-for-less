@@ -371,6 +371,215 @@
     });
   }
 
+  /* ---------- Cobertura: verificador de ciudad ---------- */
+  const zoneForm = doc.querySelector("[data-zone-form]");
+  if (zoneForm) {
+    const zoneInput = zoneForm.querySelector("input");
+    const zoneButton = zoneForm.querySelector('button[type="submit"]');
+    const zoneResult = doc.querySelector("[data-zone-result]");
+    const zoneDefault = zoneResult ? zoneResult.textContent.trim() : "";
+    const expansionMail =
+      "mailto:soporte@eatforless.com?subject=Quiero%20Eat%20For%20Less%20en%20mi%20ciudad&body=Hola%2C%20quiero%20sumar%20mi%20ciudad%20a%20la%20lista%20de%20expansi%C3%B3n.%0A%0ACiudad%3A";
+    const zoneData = [
+      { name: "Gaithersburg", coords: [39.1434, -77.2014], status: "ok" },
+      { name: "Montgomery Village", coords: [39.1775, -77.1955], status: "ok" },
+      { name: "Redland", coords: [39.1450, -77.1560], status: "ok" },
+      { name: "North Potomac", coords: [39.0890, -77.2320], status: "ok" },
+      { name: "Washington Grove", coords: [39.1398, -77.1753], status: "ok" },
+      { name: "Rockville", coords: [39.0840, -77.1528], status: "soon" },
+      { name: "Germantown", coords: [39.1732, -77.2716], status: "soon" },
+      { name: "Derwood", coords: [39.1170, -77.1500], status: "soon" }
+    ];
+    const zoneIndex = {};
+
+    function normalize(value) {
+      return String(value || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\b(md|maryland|usa|us|estados unidos)\b/g, "")
+        .replace(/[^a-z0-9 ]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    zoneData.forEach(function (item) {
+      zoneIndex[normalize(item.name)] = item;
+    });
+
+    function setSoonMessage(prefix) {
+      zoneResult.textContent = prefix + " ";
+      const link = doc.createElement("a");
+      link.href = expansionMail;
+      link.textContent = "Escríbenos";
+      zoneResult.appendChild(link);
+      zoneResult.appendChild(
+        doc.createTextNode(" y la sumamos a la lista de expansión para avisarte en cuanto abramos.")
+      );
+    }
+
+    function focusOnMap(name, data) {
+      if (!window.EFL_COVERAGE || !data.coords) return;
+
+      window.EFL_COVERAGE.focusPlace(
+        name,
+        data.coords,
+        data.status === "ok" ? "Dentro de la zona" : "Muy pronto",
+        data.status !== "ok",
+        data.zoom
+      );
+    }
+
+    function scrollToMap() {
+      const mapSection = doc.querySelector("#mapa");
+      if (mapSection) {
+        mapSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function shortPlaceName(hit) {
+      const address = hit.address || {};
+      const city =
+        address.city ||
+        address.town ||
+        address.village ||
+        address.municipality ||
+        address.hamlet ||
+        address.county ||
+        hit.name;
+      const region = address.state || address.country;
+
+      if (city && region && city !== region) {
+        return city + ", " + region;
+      }
+      return city || hit.display_name || "tu ciudad";
+    }
+
+    function lookupCity(query) {
+      const url =
+        "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&accept-language=es&q=" +
+        encodeURIComponent(query);
+      const controller = window.AbortController ? new AbortController() : null;
+      const timer = controller ? window.setTimeout(function () { controller.abort(); }, 9000) : null;
+
+      return fetch(url, {
+        headers: { Accept: "application/json" },
+        signal: controller ? controller.signal : undefined
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error("geocode");
+          return response.json();
+        })
+        .then(function (hits) {
+          return Array.isArray(hits) && hits.length ? hits[0] : null;
+        })
+        .finally(function () {
+          if (timer) window.clearTimeout(timer);
+        });
+    }
+
+    zoneForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!zoneInput || !zoneResult) return;
+
+      const query = zoneInput.value.trim();
+      const known = zoneIndex[normalize(query)];
+      zoneResult.classList.remove("is-ok", "is-soon");
+
+      if (query.length < 2) {
+        zoneResult.textContent = "Escribe tu ciudad para verificar la cobertura.";
+        zoneInput.focus();
+        return;
+      }
+
+      if (known) {
+        if (known.status === "ok") {
+          zoneResult.classList.add("is-ok");
+          zoneResult.textContent =
+            "¡Buenas noticias! " +
+            known.name +
+            " está dentro de nuestra zona de reparto. Eat For Less llega con el lanzamiento.";
+        } else {
+          zoneResult.classList.add("is-soon");
+          setSoonMessage(known.name + ": muy pronto.");
+        }
+        focusOnMap(known.name, known);
+        scrollToMap();
+        return;
+      }
+
+      zoneButton.disabled = true;
+      zoneResult.textContent = 'Buscando "' + query + '"…';
+
+      lookupCity(query)
+        .then(function (hit) {
+          if (!hit) {
+            zoneResult.textContent =
+              "No encontramos esa ciudad. Revisa el nombre o añade el estado o país, por ejemplo «Madrid, España».";
+            return;
+          }
+
+          const coords = [parseFloat(hit.lat), parseFloat(hit.lon)];
+          const label = shortPlaceName(hit);
+          const inside = window.EFL_COVERAGE ? window.EFL_COVERAGE.isInside(coords) : false;
+          const zoom = ["country", "state", "region", "county"].indexOf(hit.addresstype) !== -1 ? 6 : 12;
+
+          if (inside) {
+            zoneResult.classList.add("is-ok");
+            zoneResult.textContent =
+              "¡Buenas noticias! " +
+              label +
+              " está dentro de nuestra zona de reparto. Eat For Less llega con el lanzamiento.";
+            if (window.EFL_COVERAGE) {
+              const local = zoneData.filter(function (item) {
+                return item.status === "ok" && normalize(label).indexOf(normalize(item.name)) === 0;
+              })[0];
+              window.EFL_COVERAGE.focusPlace(local ? local.name : label, coords, "Dentro de la zona", false, 13);
+            }
+          } else {
+            zoneResult.classList.add("is-soon");
+            setSoonMessage("Muy pronto. Todavía no llegamos a " + label + ".");
+            if (window.EFL_COVERAGE) {
+              window.EFL_COVERAGE.focusPlace(label, coords, "Muy pronto", true, zoom);
+            }
+          }
+
+          scrollToMap();
+        })
+        .catch(function () {
+          zoneResult.textContent =
+            "No pudimos buscar esa ciudad ahora. Revisa tu conexión e inténtalo de nuevo.";
+        })
+        .finally(function () {
+          zoneButton.disabled = false;
+        });
+    });
+
+    const mapReset = doc.querySelector("[data-map-reset]");
+    if (mapReset) {
+      mapReset.addEventListener("click", function () {
+        if (window.EFL_COVERAGE) {
+          window.EFL_COVERAGE.reset();
+        }
+        if (zoneInput) {
+          zoneInput.value = "";
+        }
+        if (zoneResult) {
+          zoneResult.classList.remove("is-ok", "is-soon");
+          zoneResult.textContent = zoneDefault;
+        }
+      });
+    }
+  }
+
+  /* ---------- Tienda: avisos de drop ---------- */
+  doc.querySelectorAll("[data-merch]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const product = button.getAttribute("data-merch") || "Este producto";
+      showToast(product + " estará en el primer drop. Escríbenos a soporte@eatforless.com y te avisamos.");
+    });
+  });
+
   /* ---------- Current year ---------- */
   doc.querySelectorAll("[data-year]").forEach(function (node) {
     node.textContent = String(new Date().getFullYear());
