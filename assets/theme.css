@@ -460,9 +460,9 @@ body .container {
 .lang-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   height: 42px;
-  padding: 3px;
+  padding: 4px;
   flex-shrink: 0;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -489,12 +489,12 @@ body .container {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
+  min-width: 34px;
   height: 100%;
-  padding: 0 6px;
+  padding: 0 9px;
   border-radius: 999px;
   font-family: var(--body);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   line-height: 1;
@@ -1783,12 +1783,13 @@ body.drawer-open {
   }
   .lang-toggle {
     height: 40px;
-    padding: 2px;
+    gap: 2px;
+    padding: 3px;
   }
   .lang-opt {
-    min-width: 27px;
-    padding: 0 5px;
-    font-size: 0.64rem;
+    min-width: 30px;
+    padding: 0 6px;
+    font-size: 0.66rem;
   }
   .header-cta {
     width: 42px;
