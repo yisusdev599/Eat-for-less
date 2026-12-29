@@ -1,18 +1,18 @@
 ﻿<!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cobertura y zonas de entrega | Eat For Less</title>
-  <meta name="description" content="Eat For Less llega primero a Gaithersburg, Montgomery Village, Redland y North Potomac. Consulta el mapa de cobertura y las próximas zonas de expansión.">
+  <title>Coverage and delivery areas | Eat For Less</title>
+  <meta name="description" content="Eat For Less launches first in Gaithersburg, Montgomery Village, Redland, and North Potomac. Check the coverage map and upcoming expansion areas.">
   <meta name="theme-color" content="#A4C516">
-  <meta property="og:title" content="Cobertura y zonas de entrega | Eat For Less">
-  <meta property="og:description" content="Nuestra primera zona de reparto está en Gaithersburg, MD. Mira el mapa y las próximas ciudades.">
+  <meta property="og:title" content="Coverage and delivery areas | Eat For Less">
+  <meta property="og:description" content="Our first delivery zone is in Gaithersburg, MD. Check out the map and the next cities.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://eat-for-less.vercel.app/assets/logo.jpg">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="Logo de Eat For Less">
+  <meta property="og:image:alt" content="Eat For Less logo">
   <meta name="twitter:card" content="summary">  <link rel="icon" type="image/png" href="assets/favicon.png">
 
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -25,34 +25,40 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="assets/theme.css">
   <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/i18n-data.js" defer></script>
+  <script src="assets/i18n.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Eat For Less, inicio">
+      <a class="brand" href="index.html" aria-label="Eat For Less, home">
         <span class="brand-mark">
           <img src="assets/logo.jpg" alt="Eat For Less" width="42" height="42">
         </span>
         <span class="brand-name">eat<span>for</span>less</span>
       </a>
 
-      <nav class="nav-pill" aria-label="Navegación principal">
-        <a class="nav-link" href="index.html">Inicio</a>
-        <a class="nav-link" href="comoFunciona.html">Cómo funciona</a>
-        <a class="nav-link" href="Beneficios.html">Beneficios</a>
-        <a class="nav-link is-active" href="cobertura.html" aria-current="page">Cobertura</a>
-        <a class="nav-link" href="inforepartidor.html">Repartidores</a>
+      <nav class="nav-pill" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="comoFunciona.html">How it works</a>
+        <a class="nav-link" href="Beneficios.html">Benefits</a>
+        <a class="nav-link is-active" href="cobertura.html" aria-current="page">Coverage</a>
+        <a class="nav-link" href="inforepartidor.html">Drivers</a>
       </nav>
 
       <div class="header-actions">
+        <button class="lang-toggle" type="button" data-lang-toggle data-lang="en" aria-label="Switch to Spanish" hidden>
+          <span class="lang-opt" data-lang-opt="en" aria-hidden="true">EN</span>
+          <span class="lang-opt" data-lang-opt="es" aria-hidden="true">ES</span>
+        </button>
         <a class="btn btn-lime btn-sm header-cta" href="index.html#descargar">
-          <span class="btn-label">Descargar</span>
+          <span class="btn-label">Get the app</span>
           <span class="material-symbols-outlined" aria-hidden="true" translate="no">download</span>
         </a>
-        <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-drawer">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span class="material-symbols-outlined" aria-hidden="true" translate="no">menu</span>
         </button>
       </div>
@@ -60,33 +66,33 @@
   </header>
 
   <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
-  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Menú móvil">
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile menu">
     <div class="drawer-head">
-      <a class="brand" href="index.html" aria-label="Eat For Less, inicio">
+      <a class="brand" href="index.html" aria-label="Eat For Less, home">
         <span class="brand-mark">
           <img src="assets/logo.jpg" alt="" width="42" height="42">
         </span>
         <span class="brand-name">eat<span>for</span>less</span>
       </a>
-      <button class="drawer-close" id="drawer-close" type="button" aria-label="Cerrar menú">
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close menu">
         <span class="material-symbols-outlined" aria-hidden="true" translate="no">close</span>
       </button>
     </div>
 
-    <nav class="drawer-nav" aria-label="Secciones">
-      <a class="drawer-link" href="index.html">Inicio <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
-      <a class="drawer-link" href="comoFunciona.html">Cómo funciona <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
-      <a class="drawer-link" href="Beneficios.html">Beneficios <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
-      <a class="drawer-link" href="cobertura.html" aria-current="page">Cobertura <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
-      <a class="drawer-link" href="inforepartidor.html">Sé repartidor <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+    <nav class="drawer-nav" aria-label="Sections">
+      <a class="drawer-link" href="index.html">Home <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="comoFunciona.html">How it works <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="Beneficios.html">Benefits <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="cobertura.html" aria-current="page">Coverage <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="inforepartidor.html">Drive with us <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
     </nav>
 
     <div class="drawer-foot">
       <div class="drawer-note">
         <span class="material-symbols-outlined" aria-hidden="true" translate="no">location_on</span>
-        <span>Primera zona: Gaithersburg, MD. Pronto sumamos más ciudades.</span>
+        <span>First zone: Gaithersburg, MD. More cities coming soon.</span>
       </div>
-      <a class="btn btn-lime btn-block" href="index.html#descargar">Descargar app</a>
+      <a class="btn btn-lime btn-block" href="index.html#descargar">Download app</a>
     </div>
   </aside>
 
@@ -101,37 +107,37 @@
           <div class="hero-copy">
             <span class="launch-pill">
               <span class="live-dot" aria-hidden="true"></span>
-              Cobertura
+              Coverage
             </span>
 
             <h1 class="mt-6 text-[clamp(2.55rem,5.6vw,4.2rem)] leading-[1.02]">
-              Ya estamos en <span class="whitespace-nowrap"><span class="highlight">Gaithersburg</span>.</span> Y seguimos creciendo.
+              We're already in <span class="whitespace-nowrap"><span class="highlight">Gaithersburg</span>.</span> And we keep growing.
             </h1>
 
             <p class="mt-6 text-[1.02rem] md:text-lg text-muted max-w-[34rem] leading-relaxed">
-              Nuestra primera zona de reparto cubre Gaithersburg, Montgomery Village, Redland y North Potomac. Consulta el mapa, escribe tu ciudad y súmate a la lista de expansión.
+              Our first delivery zone covers Gaithersburg, Montgomery Village, Redland, and North Potomac. Check the map, enter your city, and join the expansion list.
             </p>
 
             <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
               <a class="btn btn-lime" href="#mapa">
-                Ver el mapa de cobertura
+                View the coverage map
                 <span class="material-symbols-outlined arrow" aria-hidden="true" translate="no">arrow_downward</span>
               </a>
-              <a class="btn btn-outline" href="#expansion">Ver próximas zonas</a>
+              <a class="btn btn-outline" href="#expansion">See upcoming areas</a>
             </div>
 
             <div class="stat-strip mt-8">
               <div class="stat">
                 <strong>1</strong>
-                <span>Ciudad inicial</span>
+                <span>Starting city</span>
               </div>
               <div class="stat">
                 <strong>5</strong>
-                <span>Códigos postales</span>
+                <span>ZIP codes</span>
               </div>
               <div class="stat">
                 <strong>7</strong>
-                <span>Días a la semana</span>
+                <span>Days a week</span>
               </div>
             </div>
           </div>
@@ -140,16 +146,16 @@
             <div class="glow glow-lime" style="width: 260px; height: 260px; top: -130px; right: -90px;" aria-hidden="true"></div>
             <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-brand">
               <span class="material-symbols-outlined text-[15px]" aria-hidden="true" translate="no">pin_drop</span>
-              Verifica tu zona
+              Check your area
             </span>
-            <h2 class="mt-4 text-[1.5rem] text-white">¿Llegamos a tu ciudad?</h2>
+            <h2 class="mt-4 text-[1.5rem] text-white">Do we reach your city?</h2>
             <p class="mt-2 text-[0.84rem] leading-relaxed text-white/60">
-              Escribe tu ciudad y te decimos si estás dentro de la primera zona. Si todavía no llegamos, te avisamos en cuanto abramos.
+              Enter your city and we'll tell you if you're inside the first zone. If we're not there yet, we'll let you know as soon as we open.
             </p>
 
             <form class="zip-form" data-zone-form novalidate>
-              <label class="sr-only" for="city-input">Ciudad</label>
-              <input class="zip-input city-input" id="city-input" name="city" type="text" list="city-suggestions" autocomplete="off" autocapitalize="words" enterkeyhint="search" spellcheck="false" maxlength="80" placeholder="Escribe tu ciudad…" aria-describedby="city-help">
+              <label class="sr-only" for="city-input">City</label>
+              <input class="zip-input city-input" id="city-input" name="city" type="text" list="city-suggestions" autocomplete="off" autocapitalize="words" enterkeyhint="search" spellcheck="false" maxlength="80" placeholder="Enter your city…" aria-describedby="city-help">
               <datalist id="city-suggestions">
                 <option value="Gaithersburg"></option>
                 <option value="Montgomery Village"></option>
@@ -161,15 +167,15 @@
                 <option value="Derwood"></option>
               </datalist>
               <button class="btn btn-lime" type="submit">
-                Verificar
+                Check
                 <span class="material-symbols-outlined" aria-hidden="true" translate="no">search</span>
               </button>
             </form>
 
-            <p class="zip-hint" id="city-help">Puedes buscar cualquier ciudad, incluso fuera de Estados Unidos.</p>
+            <p class="zip-hint" id="city-help">You can search for any city, even outside the United States.</p>
 
             <p class="zip-result" data-zone-result role="status" aria-live="polite">
-              Zona inicial: Gaithersburg, Montgomery Village, Redland y North Potomac.
+              Starting zone: Gaithersburg, Montgomery Village, Redland, and North Potomac.
             </p>
           </div>
         </div>
@@ -181,29 +187,29 @@
       <div class="container">
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div class="max-w-xl reveal">
-            <span class="launch-pill">Zona de lanzamiento</span>
-            <h2 class="mt-5 text-[clamp(2rem,4.2vw,3.2rem)]">Nuestra zona, sin letra pequeña.</h2>
+            <span class="launch-pill">Launch zone</span>
+            <h2 class="mt-5 text-[clamp(2rem,4.2vw,3.2rem)]">Our zone, with no fine print.</h2>
             <p class="mt-4 text-muted text-[0.98rem] leading-relaxed">
-              El polígono marca el área donde operaremos desde el primer día. Los pines grises son las ciudades que siguen en la lista.
+              The polygon marks the area where we'll operate from day one. Gray pins are the cities next on the list.
             </p>
           </div>
           <a class="btn btn-outline shrink-0 reveal" href="#expansion">
-            Ver próximas zonas
+            See upcoming areas
             <span class="material-symbols-outlined arrow" aria-hidden="true" translate="no">arrow_forward</span>
           </a>
         </div>
 
         <div class="mt-10 grid lg:grid-cols-[1.5fr_.5fr] gap-5 items-start">
           <div class="map-shell reveal">
-            <div class="coverage-map" data-coverage-map role="application" aria-label="Mapa interactivo de la zona de reparto de Eat For Less en Gaithersburg, Maryland"></div>
+            <div class="coverage-map" data-coverage-map role="application" aria-label="Interactive map of the Eat For Less delivery zone in Gaithersburg, Maryland"></div>
             <div class="map-legend" aria-hidden="true">
-              <span><span class="legend-swatch"></span> Zona de reparto</span>
-              <span><span class="legend-dot"></span> Ciudad activa</span>
-              <span><span class="legend-dot is-soon"></span> Muy pronto</span>
+              <span><span class="legend-swatch"></span> Delivery zone</span>
+              <span><span class="legend-dot"></span> Active city</span>
+              <span><span class="legend-dot is-soon"></span> Very soon</span>
             </div>
             <button class="map-reset" type="button" data-map-reset>
               <span class="material-symbols-outlined" aria-hidden="true" translate="no">my_location</span>
-              Volver a la zona
+              Back to the zone
             </button>
           </div>
 
@@ -213,8 +219,8 @@
                 <span class="material-symbols-outlined" aria-hidden="true" translate="no">location_on</span>
               </span>
               <div>
-                <h3 class="text-base">Dentro de la zona</h3>
-                <p class="text-[0.72rem] text-muted">Cobertura confirmada</p>
+                <h3 class="text-base">Inside the zone</h3>
+                <p class="text-[0.72rem] text-muted">Coverage confirmed</p>
               </div>
             </div>
 
@@ -248,12 +254,12 @@
 
             <div class="mt-5 rounded-2xl border border-line bg-surface-2 p-4">
               <p class="text-[0.76rem] leading-relaxed text-muted">
-                <strong class="text-ink">Entrega estimada:</strong> 20 a 35 minutos dentro del polígono. El costo se calcula antes de confirmar el pedido.
+                <strong class="text-ink">Estimated delivery:</strong> 20 to 35 minutes inside the polygon. The cost is calculated before you confirm your order.
               </p>
             </div>
 
             <p class="mt-4 text-[0.68rem] leading-relaxed text-muted">
-              Mapa de referencia. Los límites exactos se confirman al ingresar tu dirección en la app.
+              Reference map. Exact boundaries are confirmed when you enter your address in the app.
             </p>
           </aside>
         </div>
@@ -264,10 +270,10 @@
     <section class="section-tight bg-white border-y border-line">
       <div class="container">
         <div class="max-w-xl reveal">
-          <span class="launch-pill">Dentro de la zona</span>
-          <h2 class="mt-5 text-[clamp(1.9rem,3.8vw,2.8rem)]">Lo mismo, en cada barrio.</h2>
+          <span class="launch-pill">Inside the zone</span>
+          <h2 class="mt-5 text-[clamp(1.9rem,3.8vw,2.8rem)]">The same, in every neighborhood.</h2>
           <p class="mt-4 text-muted text-[0.95rem] leading-relaxed">
-            Sin zonas grises ni tarifas distintas según la dirección. Estas reglas aplican en toda nuestra área de reparto.
+            No gray areas or different rates by address. These rules apply across our entire delivery area.
           </p>
         </div>
 
@@ -276,9 +282,9 @@
             <span class="icon-badge">
               <span class="material-symbols-outlined" aria-hidden="true" translate="no">schedule</span>
             </span>
-            <h3 class="mt-6 text-lg">Ventanas de 20 a 35 min</h3>
+            <h3 class="mt-6 text-lg">20 to 35 min windows</h3>
             <p class="mt-3 text-[0.88rem] text-muted leading-relaxed">
-              Calculamos el tiempo con el tráfico real de Gaithersburg y Montgomery Village, no con un promedio genérico.
+              We calculate time using real traffic in Gaithersburg and Montgomery Village, not a generic average.
             </p>
           </article>
 
@@ -286,9 +292,9 @@
             <span class="icon-badge">
               <span class="material-symbols-outlined" aria-hidden="true" translate="no">payments</span>
             </span>
-            <h3 class="mt-6 text-lg">Un solo precio de envío</h3>
+            <h3 class="mt-6 text-lg">One flat delivery price</h3>
             <p class="mt-3 text-[0.88rem] text-muted leading-relaxed">
-              Lo ves antes de pagar. Sin recargos por barrio, por clima o por horario dentro de la zona activa.
+              You see it before you pay. No surcharges by neighborhood, weather, or time within the active zone.
             </p>
           </article>
 
@@ -296,9 +302,9 @@
             <span class="icon-badge">
               <span class="material-symbols-outlined" aria-hidden="true" translate="no">support_agent</span>
             </span>
-            <h3 class="mt-6 text-lg">Soporte local</h3>
+            <h3 class="mt-6 text-lg">Local support</h3>
             <p class="mt-3 text-[0.88rem] text-muted leading-relaxed">
-              Un equipo que conoce la zona y responde en español e inglés cuando algo pasa con tu pedido.
+              A team that knows the area and responds in Spanish and English when something happens with your order.
             </p>
           </article>
         </div>
@@ -309,37 +315,37 @@
     <section class="section" id="expansion">
       <div class="container grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-14 items-start">
         <div class="reveal reveal-left">
-          <span class="launch-pill">Plan de expansión</span>
-          <h2 class="mt-5 text-[clamp(2rem,4.2vw,3.2rem)]">Primero hacemos bien Gaithersburg.</h2>
+          <span class="launch-pill">Expansion plan</span>
+          <h2 class="mt-5 text-[clamp(2rem,4.2vw,3.2rem)]">First, we do Gaithersburg right.</h2>
           <p class="mt-4 text-muted text-[0.98rem] leading-relaxed max-w-lg">
-            Crecimos escuchando a la comunidad, no abriendo ciudades a la carrera. Este es el orden que tenemos planeado para el condado de Montgomery.
+            We grow by listening to the community, not by racing to open cities. This is the order we have planned for Montgomery County.
           </p>
 
           <div class="roadmap mt-8">
             <article class="roadmap-step is-now">
               <span class="roadmap-num">01</span>
               <div>
-                <h3>Gaithersburg y alrededores</h3>
-                <p>Gaithersburg, Montgomery Village, Redland, North Potomac y Washington Grove.</p>
-                <span class="status-tag is-live"><span class="live-dot"></span> Disponible en el lanzamiento</span>
+                <h3>Gaithersburg and surrounding areas</h3>
+                <p>Gaithersburg, Montgomery Village, Redland, North Potomac, and Washington Grove.</p>
+                <span class="status-tag is-live"><span class="live-dot"></span> Available at launch</span>
               </div>
             </article>
 
             <article class="roadmap-step">
               <span class="roadmap-num">02</span>
               <div>
-                <h3>Rockville, Derwood y Germantown</h3>
-                <p>La siguiente fase del condado. Estamos cerrando alianzas con restaurantes locales.</p>
-                <span class="status-tag">Muy pronto</span>
+                <h3>Rockville, Derwood, and Germantown</h3>
+                <p>The next phase for the county. We're finalizing partnerships with local restaurants.</p>
+                <span class="status-tag">Very soon</span>
               </div>
             </article>
 
             <article class="roadmap-step">
               <span class="roadmap-num">03</span>
               <div>
-                <h3>Bethesda, Silver Spring y Takoma Park</h3>
-                <p>Zonas en evaluación según la demanda de la lista de espera.</p>
-                <span class="status-tag">En evaluación</span>
+                <h3>Bethesda, Silver Spring, and Takoma Park</h3>
+                <p>Areas under evaluation based on waitlist demand.</p>
+                <span class="status-tag">Under evaluation</span>
               </div>
             </article>
           </div>
@@ -349,17 +355,17 @@
           <div class="zip-card">
             <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-brand">
               <span class="material-symbols-outlined text-[15px]" aria-hidden="true" translate="no">campaign</span>
-              Pedí tu zona
+              Request your area
             </span>
-            <h3 class="mt-4">¿No ves tu ciudad en el mapa?</h3>
+            <h3 class="mt-4">Don't see your city on the map?</h3>
             <p class="mt-2 text-[0.84rem] leading-relaxed text-white/60">
-              Escríbenos con tu ciudad. La demanda de cada zona define cuál sigue en la lista.
+              Email us with your city. Demand for each area determines which one is next on the list.
             </p>
-            <a class="btn btn-lime btn-block mt-5" href="mailto:soporte@eatforless.com?subject=Quiero%20Eat%20For%20Less%20en%20mi%20zona&amp;body=Hola%2C%20me%20gustar%C3%ADa%20que%20Eat%20For%20Less%20llegue%20a%20mi%20zona.%0A%0ACiudad%3A%0AC%C3%B3digo%20postal%3A">
-              Sumar mi zona
+            <a class="btn btn-lime btn-block mt-5" href="mailto:soporte@eatforless.com?subject=I%20want%20Eat%20For%20Less%20in%20my%20area&amp;body=Hi%2C%20I%27d%20like%20Eat%20For%20Less%20to%20come%20to%20my%20area.%0A%0ACity%3A%0AZIP%20code%3A">
+              Add my area
               <span class="material-symbols-outlined" aria-hidden="true" translate="no">mail</span>
             </a>
-            <p class="mt-3 text-[0.66rem] text-white/40">Respondemos con novedades reales, no con promesas vacías.</p>
+            <p class="mt-3 text-[0.66rem] text-white/40">We reply with real updates, not empty promises.</p>
           </div>
 
           <div class="card p-6">
@@ -368,12 +374,12 @@
                 <span class="material-symbols-outlined" aria-hidden="true" translate="no">storefront</span>
               </span>
               <div>
-                <h3 class="text-base">¿Tienes un restaurante en la zona?</h3>
+                <h3 class="text-base">Do you have a restaurant in the area?</h3>
                 <p class="mt-2 text-[0.82rem] leading-relaxed text-muted">
-                  Si estás dentro del polígono, podemos sumarte al lanzamiento con comisiones claras.
+                  If you're inside the polygon, we can add you to the launch with clear commissions.
                 </p>
-                <a class="mt-4 inline-flex items-center gap-2 text-[0.78rem] font-bold text-brand-deep hover:underline" href="mailto:soporte@eatforless.com?subject=Quiero%20sumarme%20como%20Restaurante%20Aliado">
-                  Quiero ser aliado
+                <a class="mt-4 inline-flex items-center gap-2 text-[0.78rem] font-bold text-brand-deep hover:underline" href="mailto:soporte@eatforless.com?subject=I%20want%20to%20join%20as%20a%20Restaurant%20Partner">
+                  Become a partner
                   <span class="material-symbols-outlined text-[17px]" aria-hidden="true" translate="no">arrow_forward</span>
                 </a>
               </div>
@@ -387,14 +393,14 @@
     <section class="section bg-white border-y border-line" id="faq">
       <div class="container grid lg:grid-cols-[0.82fr_1.18fr] gap-10 lg:gap-16">
         <div class="reveal">
-          <span class="launch-pill">Preguntas de cobertura</span>
-          <h2 class="mt-5 text-[clamp(2rem,4vw,3rem)]">Antes de pedir, resolvemos la duda.</h2>
+          <span class="launch-pill">Coverage questions</span>
+          <h2 class="mt-5 text-[clamp(2rem,4vw,3rem)]">Before you order, we answer your question.</h2>
           <p class="mt-4 text-muted text-[0.95rem] leading-relaxed">
-            Si tu pregunta no está acá, escríbenos y te respondemos con la dirección exacta en la mano.
+            If your question isn't here, email us and we'll reply with the exact address in hand.
           </p>
 
           <div class="mt-7 rounded-2xl border border-line bg-surface p-5">
-            <p class="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-muted">Soporte</p>
+            <p class="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-muted">Support</p>
             <a class="mt-2 inline-flex items-center gap-2 font-bold text-ink hover:text-brand-deep transition-colors" href="mailto:soporte@eatforless.com">
               <span class="material-symbols-outlined text-[19px] text-brand-deep" aria-hidden="true" translate="no">mail</span>
               soporte@eatforless.com
@@ -405,48 +411,48 @@
         <div class="accordion reveal" data-accordion-group>
           <div class="accordion-item" data-accordion>
             <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="cov-1">
-              ¿Qué pasa si vivo justo fuera de la zona?
+              What if I live just outside the zone?
               <span class="accordion-icon" aria-hidden="true"><span class="material-symbols-outlined" translate="no">add</span></span>
             </button>
             <div class="accordion-panel" id="cov-1" hidden>
               <div>
-                <p class="accordion-content">Escribe tu ciudad en el verificador o déjanos tu correo en la lista de expansión. Cuando abramos esa zona, te avisamos antes del lanzamiento público.</p>
+                <p class="accordion-content">Enter your city in the checker or leave us your email on the expansion list. When we open that area, we'll let you know before the public launch.</p>
               </div>
             </div>
           </div>
 
           <div class="accordion-item" data-accordion>
             <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="cov-2">
-              ¿Cómo se calcula el costo de entrega?
+              How is the delivery cost calculated?
               <span class="accordion-icon" aria-hidden="true"><span class="material-symbols-outlined" translate="no">add</span></span>
             </button>
             <div class="accordion-panel" id="cov-2" hidden>
               <div>
-                <p class="accordion-content">Con una tarifa única dentro del polígono, calculada por distancia y tráfico en tiempo real. La ves antes de confirmar el pedido, sin recargos de último minuto.</p>
+                <p class="accordion-content">With a single rate inside the polygon, calculated by distance and real-time traffic. You see it before confirming your order, with no last-minute surcharges.</p>
               </div>
             </div>
           </div>
 
           <div class="accordion-item" data-accordion>
             <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="cov-3">
-              ¿Entregan a edificios y comunidades cerradas?
+              Do you deliver to apartment buildings and gated communities?
               <span class="accordion-icon" aria-hidden="true"><span class="material-symbols-outlined" translate="no">add</span></span>
             </button>
             <div class="accordion-panel" id="cov-3" hidden>
               <div>
-                <p class="accordion-content">Sí. Indica el número de apartamento y las instrucciones de acceso al confirmar el pedido. Si el acceso requiere registro, avísanos y lo coordinamos con la administración.</p>
+                <p class="accordion-content">Yes. Include the apartment number and access instructions when confirming your order. If access requires registration, let us know and we'll coordinate with the front office.</p>
               </div>
             </div>
           </div>
 
           <div class="accordion-item" data-accordion>
             <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="cov-4">
-              ¿Cuándo abren nuevas ciudades?
+              When will you open new cities?
               <span class="accordion-icon" aria-hidden="true"><span class="material-symbols-outlined" translate="no">add</span></span>
             </button>
             <div class="accordion-panel" id="cov-4" hidden>
               <div>
-                <p class="accordion-content">Sumamos una zona cuando tenemos repartidores y restaurantes locales suficientes para sostener el servicio. Rockville, Derwood y Germantown son las siguientes candidatas.</p>
+                <p class="accordion-content">We add an area when we have enough local drivers and restaurants to sustain service. Rockville, Derwood, and Germantown are the next candidates.</p>
               </div>
             </div>
           </div>
@@ -467,13 +473,13 @@
                 <span class="live-dot" aria-hidden="true"></span>
                 Gaithersburg, MD
               </span>
-              <h2 class="mt-5 text-[clamp(2.1rem,4.6vw,3.4rem)] text-ink">Tu barrio puede ser el siguiente.</h2>
+              <h2 class="mt-5 text-[clamp(2.1rem,4.6vw,3.4rem)] text-ink">Your neighborhood could be next.</h2>
               <p class="mt-4 max-w-lg text-[0.98rem] leading-relaxed text-ink/70">
-                Déjanos tu correo y tu ciudad. Te escribimos cuando Eat For Less llegue a tu zona.
+                Leave us your email and city. We'll write to you when Eat For Less arrives in your area.
               </p>
               <div class="mt-7 flex flex-col sm:flex-row gap-3">
-                <a class="btn btn-dark" href="mailto:soporte@eatforless.com?subject=Quiero%20Eat%20For%20Less%20en%20mi%20zona&amp;body=Hola%2C%20quiero%20sumar%20mi%20zona%20a%20la%20lista%20de%20expansi%C3%B3n.%0A%0ACiudad%3A%0AC%C3%B3digo%20postal%3A">
-                  Avísame cuando lleguen
+                <a class="btn btn-dark" href="mailto:soporte@eatforless.com?subject=I%20want%20Eat%20For%20Less%20in%20my%20area&amp;body=Hi%2C%20I%20want%20to%20add%20my%20area%20to%20the%20expansion%20list.%0A%0ACity%3A%0AZIP%20code%3A">
+                  Notify me when you arrive
                   <span class="material-symbols-outlined arrow" aria-hidden="true" translate="no">mail</span>
                 </a>
               </div>
@@ -485,26 +491,26 @@
                   <span class="material-symbols-outlined text-[22px]" aria-hidden="true" translate="no">location_on</span>
                 </span>
                 <div>
-                  <p class="text-sm font-bold">Zona confirmada</p>
-                  <p class="text-[0.7rem] text-white/55">Condado de Montgomery</p>
+                  <p class="text-sm font-bold">Zone confirmed</p>
+                  <p class="text-[0.7rem] text-white/55">Montgomery County</p>
                 </div>
               </div>
               <div class="mt-6 space-y-3">
                 <div class="flex items-center gap-3 text-[0.82rem] text-white/75">
                   <span class="material-symbols-outlined text-[18px] text-brand" aria-hidden="true" translate="no">check_circle</span>
-                  Gaithersburg y alrededores
+                  Gaithersburg and surrounding areas
                 </div>
                 <div class="flex items-center gap-3 text-[0.82rem] text-white/75">
                   <span class="material-symbols-outlined text-[18px] text-brand" aria-hidden="true" translate="no">check_circle</span>
-                  Restaurantes locales confirmados
+                  Local restaurants confirmed
                 </div>
                 <div class="flex items-center gap-3 text-[0.82rem] text-white/75">
                   <span class="material-symbols-outlined text-[18px] text-brand" aria-hidden="true" translate="no">check_circle</span>
-                  Expansión guiada por la demanda
+                  Demand-driven expansion
                 </div>
               </div>
               <div class="mt-6 h-px bg-white/10"></div>
-              <p class="mt-4 text-[0.72rem] text-white/45">Sin spam. Solo novedades de cobertura.</p>
+              <p class="mt-4 text-[0.72rem] text-white/45">No spam. Just coverage updates.</p>
             </div>
           </div>
         </div>
@@ -516,20 +522,20 @@
     <div class="container">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14">
         <div class="md:col-span-5 footer-brand">
-          <a class="brand" href="index.html" aria-label="Eat For Less, inicio">
+          <a class="brand" href="index.html" aria-label="Eat For Less, home">
             <span class="brand-mark">
               <img src="assets/logo.jpg" alt="" width="42" height="42">
             </span>
             <span class="brand-name">eat<span>for</span>less</span>
           </a>
           <p class="mt-4 max-w-sm text-[0.85rem] leading-relaxed text-white/55">
-            La plataforma de entrega gastronómica que conecta clientes, restaurantes y repartidores locales de forma justa y eficiente.
+            The food delivery platform connecting customers, restaurants, and local drivers fairly and efficiently.
           </p>
           <div class="mt-6 flex items-center gap-2.5">
-            <button class="footer-social" type="button" data-share aria-label="Compartir Eat For Less">
+            <button class="footer-social" type="button" data-share aria-label="Share Eat For Less">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true" translate="no">share</span>
             </button>
-            <a class="footer-social" href="mailto:soporte@eatforless.com" aria-label="Escribir a Eat For Less">
+            <a class="footer-social" href="mailto:soporte@eatforless.com" aria-label="Email Eat For Less">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true" translate="no">mail</span>
             </a>
           </div>
@@ -541,45 +547,45 @@
 
         <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
           <div>
-            <h2 class="footer-title">Navegación</h2>
+            <h2 class="footer-title">Navigation</h2>
             <ul class="space-y-3">
-              <li><a class="footer-link" href="index.html">Inicio</a></li>
-              <li><a class="footer-link" href="comoFunciona.html">Cómo funciona</a></li>
-              <li><a class="footer-link" href="Beneficios.html">Beneficios</a></li>
-              <li><a class="footer-link" href="cobertura.html">Cobertura</a></li>
-              <li><a class="footer-link" href="marca.html">Nuestra marca</a></li>
+              <li><a class="footer-link" href="index.html">Home</a></li>
+              <li><a class="footer-link" href="comoFunciona.html">How it works</a></li>
+              <li><a class="footer-link" href="Beneficios.html">Benefits</a></li>
+              <li><a class="footer-link" href="cobertura.html">Coverage</a></li>
+              <li><a class="footer-link" href="marca.html">Our brand</a></li>
             </ul>
           </div>
 
           <div>
-            <h2 class="footer-title">Únete</h2>
+            <h2 class="footer-title">Join us</h2>
             <ul class="space-y-3">
-              <li><a class="footer-link" href="inforepartidor.html">Sé repartidor</a></li>
-              <li><a class="footer-link" href="index.html#restaurantes">Restaurante aliado</a></li>
-              <li><a class="footer-link" href="mailto:soporte@eatforless.com?subject=Quiero%20ser%20de%20los%20primeros">Lista de lanzamiento</a></li>
+              <li><a class="footer-link" href="inforepartidor.html">Drive with us</a></li>
+              <li><a class="footer-link" href="index.html#restaurantes">Restaurant partner</a></li>
+              <li><a class="footer-link" href="mailto:soporte@eatforless.com?subject=I%20want%20to%20be%20one%20of%20the%20first">Launch list</a></li>
             </ul>
           </div>
 
           <div class="col-span-2 sm:col-span-1">
-            <h2 class="footer-title">Soporte</h2>
+            <h2 class="footer-title">Support</h2>
             <ul class="space-y-3">
-              <li><a class="footer-link" href="index.html#faq">Preguntas frecuentes</a></li>
-              <li><a class="footer-link" href="mailto:soporte@eatforless.com">Contacto</a></li>
-              <li><a class="footer-link" href="legal.html#terminos">Términos y condiciones</a></li>
-              <li><a class="footer-link" href="legal.html#privacidad">Privacidad</a></li>
+              <li><a class="footer-link" href="index.html#faq">Frequently asked questions</a></li>
+              <li><a class="footer-link" href="mailto:soporte@eatforless.com">Contact</a></li>
+              <li><a class="footer-link" href="legal.html#terminos">Terms and conditions</a></li>
+              <li><a class="footer-link" href="legal.html#privacidad">Privacy</a></li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-        <p class="text-[0.72rem] text-white/40">© <span data-year>2026</span> Eat For Less. Todos los derechos reservados.</p>
-        <p class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-brand">Come más. Paga menos.</p>
+        <p class="text-[0.72rem] text-white/40">© <span data-year>2026</span> Eat For Less. All rights reserved.</p>
+        <p class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-brand">Eat more. Pay less.</p>
       </div>
     </div>
   </footer>
 
-  <button class="to-top" id="to-top" type="button" aria-label="Volver arriba">
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top">
     <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_upward</span>
   </button>
 

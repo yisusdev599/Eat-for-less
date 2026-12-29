@@ -1,18 +1,18 @@
 ﻿<!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aviso legal | Eat For Less</title>
-  <meta name="description" content="Términos y condiciones y política de privacidad de Eat For Less. Documentos en preparación para el lanzamiento.">
+  <title>Legal notice | Eat For Less</title>
+  <meta name="description" content="Eat For Less terms and conditions and privacy policy. Documents in preparation for launch.">
   <meta name="theme-color" content="#A4C516">
-  <meta property="og:title" content="Aviso legal | Eat For Less">
-  <meta property="og:description" content="Transparencia y claridad también en lo legal.">
+  <meta property="og:title" content="Legal notice | Eat For Less">
+  <meta property="og:description" content="Transparency and clarity in legal matters, too.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://eat-for-less.vercel.app/assets/logo.jpg">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="Logo de Eat For Less">
+  <meta property="og:image:alt" content="Eat For Less logo">
   <meta name="twitter:card" content="summary">  <link rel="icon" type="image/png" href="assets/favicon.png">
 
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -24,34 +24,40 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/theme.css">
   <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/i18n-data.js" defer></script>
+  <script src="assets/i18n.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Eat For Less, inicio">
+      <a class="brand" href="index.html" aria-label="Eat For Less, home">
         <span class="brand-mark">
           <img src="assets/logo.jpg" alt="Eat For Less" width="42" height="42">
         </span>
         <span class="brand-name">eat<span>for</span>less</span>
       </a>
 
-      <nav class="nav-pill" aria-label="Navegación principal">
-        <a class="nav-link" href="index.html">Inicio</a>
-        <a class="nav-link" href="comoFunciona.html">Cómo funciona</a>
-        <a class="nav-link" href="Beneficios.html">Beneficios</a>
-        <a class="nav-link" href="cobertura.html">Cobertura</a>
-        <a class="nav-link" href="inforepartidor.html">Repartidores</a>
+      <nav class="nav-pill" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="comoFunciona.html">How it works</a>
+        <a class="nav-link" href="Beneficios.html">Benefits</a>
+        <a class="nav-link" href="cobertura.html">Coverage</a>
+        <a class="nav-link" href="inforepartidor.html">Drivers</a>
       </nav>
 
       <div class="header-actions">
+        <button class="lang-toggle" type="button" data-lang-toggle data-lang="en" aria-label="Switch to Spanish" hidden>
+          <span class="lang-opt" data-lang-opt="en" aria-hidden="true">EN</span>
+          <span class="lang-opt" data-lang-opt="es" aria-hidden="true">ES</span>
+        </button>
         <a class="btn btn-lime btn-sm header-cta" href="index.html#descargar">
-          <span class="btn-label">Descargar</span>
+          <span class="btn-label">Get the app</span>
           <span class="material-symbols-outlined" aria-hidden="true" translate="no">download</span>
         </a>
-        <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-drawer">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span class="material-symbols-outlined" aria-hidden="true" translate="no">menu</span>
         </button>
       </div>
@@ -59,34 +65,34 @@
   </header>
 
   <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
-  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Menú móvil">
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile menu">
     <div class="drawer-head">
-      <a class="brand" href="index.html" aria-label="Eat For Less, inicio">
+      <a class="brand" href="index.html" aria-label="Eat For Less, home">
         <span class="brand-mark">
           <img src="assets/logo.jpg" alt="" width="42" height="42">
         </span>
         <span class="brand-name">eat<span>for</span>less</span>
       </a>
-      <button class="drawer-close" id="drawer-close" type="button" aria-label="Cerrar menú">
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close menu">
         <span class="material-symbols-outlined" aria-hidden="true" translate="no">close</span>
       </button>
     </div>
 
-    <nav class="drawer-nav" aria-label="Secciones">
-      <a class="drawer-link" href="index.html">Inicio <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
-      <a class="drawer-link" href="comoFunciona.html">Cómo funciona <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
-      <a class="drawer-link" href="Beneficios.html">Beneficios <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
-      <a class="drawer-link" href="cobertura.html">Cobertura <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
-      <a class="drawer-link" href="inforepartidor.html">Sé repartidor <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+    <nav class="drawer-nav" aria-label="Sections">
+      <a class="drawer-link" href="index.html">Home <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="comoFunciona.html">How it works <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="Beneficios.html">Benefits <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="cobertura.html">Coverage <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="inforepartidor.html">Drive with us <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
     </nav>
 
     <div class="drawer-foot">
       <div class="drawer-note">
         <span class="material-symbols-outlined" aria-hidden="true" translate="no">rocket_launch</span>
-        <span>Muy pronto en App Store y Google Play. Estamos afinando los últimos detalles.</span>
+        <span>Coming soon to the App Store and Google Play. We're polishing the final details.</span>
       </div>
-      <a class="btn btn-lime btn-block" href="index.html#descargar">Descargar app</a>
-      <a class="btn btn-outline btn-block" href="inforepartidor.html">Quiero ser repartidor</a>
+      <a class="btn btn-lime btn-block" href="index.html#descargar">Download app</a>
+      <a class="btn btn-outline btn-block" href="inforepartidor.html">Become a driver</a>
     </div>
   </aside>
 
@@ -98,15 +104,15 @@
         <div class="max-w-3xl reveal">
           <span class="launch-pill">
             <span class="live-dot" aria-hidden="true"></span>
-            Información legal
+            Legal information
           </span>
           <h1 class="mt-6 text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02]">
-            Claridad también <span class="highlight">en lo legal</span>.
+            Clarity, too, <span class="highlight">in legal matters</span>.
           </h1>
           <p class="mt-6 text-[1.02rem] md:text-lg text-muted leading-relaxed max-w-2xl">
-            Estamos preparando los documentos definitivos de Eat For Less. Aquí encontrarás el estado de nuestros términos y de nuestra política de privacidad antes del lanzamiento.
+            We're preparing Eat For Less's final legal documents. Here you'll find the status of our terms and privacy policy before launch.
           </p>
-          <p class="mt-4 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-brand-deep">Última actualización · Octubre de 2026</p>
+          <p class="mt-4 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-brand-deep">Last updated · October 2026</p>
         </div>
       </div>
     </section>
@@ -118,18 +124,18 @@
           <span class="w-12 h-12 rounded-2xl bg-brand-soft text-brand-deep grid place-items-center">
             <span class="material-symbols-outlined text-[24px]" aria-hidden="true" translate="no">description</span>
           </span>
-          <h2 class="mt-6 text-2xl md:text-3xl">Términos y condiciones</h2>
+          <h2 class="mt-6 text-2xl md:text-3xl">Terms and conditions</h2>
           <p class="mt-3 text-[0.94rem] text-muted leading-relaxed">
-            El documento completo se publicará antes del lanzamiento de la app. Estos son los principios que ya tenemos claros:
+            The full document will be published before the app launches. These are the principles we already have clear:
           </p>
           <ul class="mt-6 space-y-3 text-[0.9rem] text-ink/80">
-            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>Uso responsable de la plataforma por parte de clientes, restaurantes y repartidores.</li>
-            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>Precios y tarifas claras, sin cargos sorpresa al confirmar tu pedido.</li>
-            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>Reglas de cancelación, soporte y resolución de incidencias.</li>
-            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>Responsabilidades de cada parte durante la entrega.</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>Responsible use of the platform by customers, restaurants, and drivers.</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>Clear prices and rates, with no surprise charges when confirming your order.</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>Cancellation, support, and issue resolution rules.</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>Responsibilities of each party during delivery.</li>
           </ul>
-          <a class="btn btn-outline mt-7" href="mailto:soporte@eatforless.com?subject=Solicitud%20de%20t%C3%A9rminos%20y%20condiciones">
-            Solicitar el documento
+          <a class="btn btn-outline mt-7" href="mailto:soporte@eatforless.com?subject=Request%20for%20terms%20and%20conditions">
+            Request the document
             <span class="material-symbols-outlined arrow" aria-hidden="true" translate="no">arrow_forward</span>
           </a>
         </article>
@@ -138,18 +144,18 @@
           <span class="w-12 h-12 rounded-2xl bg-brand-soft text-brand-deep grid place-items-center">
             <span class="material-symbols-outlined text-[24px]" aria-hidden="true" translate="no">shield_lock</span>
           </span>
-          <h2 class="mt-6 text-2xl md:text-3xl">Política de privacidad</h2>
+          <h2 class="mt-6 text-2xl md:text-3xl">Privacy policy</h2>
           <p class="mt-3 text-[0.94rem] text-muted leading-relaxed">
-            Estamos definiendo con cuidado cómo tratamos tus datos. Mientras tanto, estos son nuestros compromisos:
+            We're carefully defining how we handle your data. In the meantime, these are our commitments:
           </p>
           <ul class="mt-6 space-y-3 text-[0.9rem] text-ink/80">
-            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>Pedimos solo los datos necesarios para crear tu cuenta y gestionar pedidos.</li>
-            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>La ubicación se usa únicamente para calcular entregas y mejorar el servicio.</li>
-            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>No vendemos tus datos a terceros.</li>
-            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>Puedes solicitar acceso, corrección o eliminación de tu información.</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>We only ask for the data needed to create your account and manage orders.</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>Location is used only to calculate deliveries and improve the service.</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>We don't sell your data to third parties.</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-brand-deep shrink-0" aria-hidden="true" translate="no">check_circle</span>You can request access to, correction of, or deletion of your information.</li>
           </ul>
-          <a class="btn btn-outline mt-7" href="mailto:soporte@eatforless.com?subject=Solicitud%20de%20pol%C3%ADtica%20de%20privacidad">
-            Solicitar el documento
+          <a class="btn btn-outline mt-7" href="mailto:soporte@eatforless.com?subject=Request%20for%20privacy%20policy">
+            Request the document
             <span class="material-symbols-outlined arrow" aria-hidden="true" translate="no">arrow_forward</span>
           </a>
         </article>
@@ -159,13 +165,13 @@
         <div class="section-dark rounded-[32px] p-7 sm:p-10 md:p-12 reveal">
           <div class="relative grid md:grid-cols-[1fr_auto] gap-6 md:items-center">
             <div>
-              <h2 class="text-[clamp(1.8rem,3.4vw,2.6rem)]">¿Necesitas una aclaración?</h2>
+              <h2 class="text-[clamp(1.8rem,3.4vw,2.6rem)]">Need clarification?</h2>
               <p class="mt-3 text-[0.95rem] md:text-base text-white/65 max-w-xl leading-relaxed">
-                Escríbenos a soporte@eatforless.com y te respondemos con la información disponible.
+                Email us at soporte@eatforless.com and we'll reply with the information available.
               </p>
             </div>
-            <a class="btn btn-lime btn-lg md:justify-self-end" href="mailto:soporte@eatforless.com?subject=Consulta%20legal">
-              Escribir a soporte
+            <a class="btn btn-lime btn-lg md:justify-self-end" href="mailto:soporte@eatforless.com?subject=Legal%20inquiry">
+              Email support
               <span class="material-symbols-outlined arrow" aria-hidden="true" translate="no">arrow_forward</span>
             </a>
           </div>
@@ -178,68 +184,68 @@
     <div class="container">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14">
         <div class="md:col-span-5 footer-brand">
-          <a class="brand" href="index.html" aria-label="Eat For Less, inicio">
+          <a class="brand" href="index.html" aria-label="Eat For Less, home">
             <span class="brand-mark">
               <img src="assets/logo.jpg" alt="" width="42" height="42">
             </span>
             <span class="brand-name">eat<span>for</span>less</span>
           </a>
           <p class="mt-4 max-w-sm text-[0.85rem] leading-relaxed text-white/55">
-            La plataforma de entrega gastronómica que conecta clientes, restaurantes y repartidores locales de forma justa y eficiente.
+            The food delivery platform connecting customers, restaurants, and local drivers fairly and efficiently.
           </p>
           <div class="mt-6 flex items-center gap-2.5">
-            <button class="footer-social" type="button" data-share aria-label="Compartir Eat For Less">
+            <button class="footer-social" type="button" data-share aria-label="Share Eat For Less">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true" translate="no">share</span>
             </button>
-            <a class="footer-social" href="mailto:soporte@eatforless.com" aria-label="Escribir a Eat For Less">
+            <a class="footer-social" href="mailto:soporte@eatforless.com" aria-label="Email Eat For Less">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true" translate="no">mail</span>
             </a>
           </div>
           <span class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[0.68rem] font-semibold text-white/60">
             <span class="live-dot" aria-hidden="true"></span>
-            Próximo lanzamiento
+            Coming soon
           </span>
         </div>
 
         <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
           <div>
-            <h2 class="footer-title">Navegación</h2>
+            <h2 class="footer-title">Navigation</h2>
             <ul class="space-y-3">
-              <li><a class="footer-link" href="index.html">Inicio</a></li>
-              <li><a class="footer-link" href="comoFunciona.html">Cómo funciona</a></li>
-              <li><a class="footer-link" href="Beneficios.html">Beneficios</a></li>
-              <li><a class="footer-link" href="cobertura.html">Cobertura</a></li>
-              <li><a class="footer-link" href="marca.html">Nuestra marca</a></li>
+              <li><a class="footer-link" href="index.html">Home</a></li>
+              <li><a class="footer-link" href="comoFunciona.html">How it works</a></li>
+              <li><a class="footer-link" href="Beneficios.html">Benefits</a></li>
+              <li><a class="footer-link" href="cobertura.html">Coverage</a></li>
+              <li><a class="footer-link" href="marca.html">Our brand</a></li>
             </ul>
           </div>
           <div>
-            <h2 class="footer-title">Únete</h2>
+            <h2 class="footer-title">Join us</h2>
             <ul class="space-y-3">
-              <li><a class="footer-link" href="inforepartidor.html">Sé repartidor</a></li>
-              <li><a class="footer-link" href="index.html#restaurantes">Restaurante aliado</a></li>
-              <li><a class="footer-link" href="mailto:soporte@eatforless.com?subject=Quiero%20ser%20de%20los%20primeros">Lista de lanzamiento</a></li>
+              <li><a class="footer-link" href="inforepartidor.html">Drive with us</a></li>
+              <li><a class="footer-link" href="index.html#restaurantes">Restaurant partner</a></li>
+              <li><a class="footer-link" href="mailto:soporte@eatforless.com?subject=I%20want%20to%20be%20one%20of%20the%20first">Launch list</a></li>
             </ul>
           </div>
           <div class="col-span-2 sm:col-span-1">
-            <h2 class="footer-title">Soporte</h2>
+            <h2 class="footer-title">Support</h2>
             <ul class="space-y-3">
-              <li><a class="footer-link" href="index.html#faq">Preguntas frecuentes</a></li>
-              <li><a class="footer-link" href="mailto:soporte@eatforless.com">Contacto</a></li>
-              <li><a class="footer-link" href="legal.html#terminos">Términos y condiciones</a></li>
-              <li><a class="footer-link" href="legal.html#privacidad">Privacidad</a></li>
+              <li><a class="footer-link" href="index.html#faq">Frequently asked questions</a></li>
+              <li><a class="footer-link" href="mailto:soporte@eatforless.com">Contact</a></li>
+              <li><a class="footer-link" href="legal.html#terminos">Terms and conditions</a></li>
+              <li><a class="footer-link" href="legal.html#privacidad">Privacy</a></li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-        <p class="text-[0.72rem] text-white/40">© <span data-year>2026</span> Eat For Less. Todos los derechos reservados.</p>
-        <p class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-brand">Come más. Paga menos.</p>
+        <p class="text-[0.72rem] text-white/40">© <span data-year>2026</span> Eat For Less. All rights reserved.</p>
+        <p class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-brand">Eat more. Pay less.</p>
       </div>
     </div>
   </footer>
 
-  <button class="to-top" id="to-top" type="button" aria-label="Volver arriba">
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top">
     <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_upward</span>
   </button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

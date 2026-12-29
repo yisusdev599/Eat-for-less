@@ -4,6 +4,16 @@
 (function () {
   "use strict";
 
+  var i18n = window.EFL_I18N || {
+    t: function (key) {
+      return key;
+    }
+  };
+
+  function t(key, vars) {
+    return i18n.t(key, vars);
+  }
+
   // Zona de reparto activa: Gaithersburg y alrededores (Montgomery County, MD)
   var ZONE = [
     [39.1990, -77.2130],
@@ -18,16 +28,16 @@
   ];
 
   var ACTIVE = [
-    { name: "Gaithersburg", coords: [39.1434, -77.2014], note: "Centro de operaciones" },
-    { name: "Montgomery Village", coords: [39.1775, -77.1955], note: "Reparto activo" },
-    { name: "Redland", coords: [39.1450, -77.1560], note: "Reparto activo" },
-    { name: "North Potomac", coords: [39.0890, -77.2320], note: "Reparto activo" }
+    { name: "Gaithersburg", coords: [39.1434, -77.2014], noteKey: "map.note.hq" },
+    { name: "Montgomery Village", coords: [39.1775, -77.1955], noteKey: "map.note.active" },
+    { name: "Redland", coords: [39.1450, -77.1560], noteKey: "map.note.active" },
+    { name: "North Potomac", coords: [39.0890, -77.2320], noteKey: "map.note.active" }
   ];
 
   var SOON = [
-    { name: "Rockville", coords: [39.0840, -77.1528], note: "Muy pronto" },
-    { name: "Germantown", coords: [39.1732, -77.2716], note: "Muy pronto" },
-    { name: "Derwood", coords: [39.1170, -77.1500], note: "Muy pronto" }
+    { name: "Rockville", coords: [39.0840, -77.1528], noteKey: "map.note.soon" },
+    { name: "Germantown", coords: [39.1732, -77.2716], noteKey: "map.note.soon" },
+    { name: "Derwood", coords: [39.1170, -77.1500], noteKey: "map.note.soon" }
   ];
 
   function escapeHtml(value) {
@@ -40,6 +50,10 @@
         "'": "&#39;"
       }[character];
     });
+  }
+
+  function popupHtml(name, note) {
+    return "<strong>" + escapeHtml(name) + "</strong><br>" + escapeHtml(note);
   }
 
   function inZone(coords) {
@@ -73,8 +87,11 @@
 
   function init(el) {
     if (!window.L) {
-      el.innerHTML =
-        '<div class="map-fallback"><p>No pudimos cargar el mapa en este momento.<br>Escríbenos a <a class="text-underline-lime" href="mailto:soporte@eatforless.com">soporte@eatforless.com</a> y te confirmamos si llegamos a tu zona.</p></div>';
+      var renderFallback = function () {
+        el.innerHTML = '<div class="map-fallback"><p>' + t("map.fallback") + "</p></div>";
+      };
+      renderFallback();
+      document.addEventListener("efl:langchange", renderFallback);
       return;
     }
 
@@ -107,28 +124,66 @@
     }).addTo(map);
 
     var markers = [];
+    var searchPin = null;
+
+    function soonTitle(place) {
+      return t("map.soonTitle", { name: place.name });
+    }
 
     ACTIVE.forEach(function (place) {
       var marker = window.L.marker(place.coords, { icon: pinIcon(false), title: place.name })
         .addTo(map)
-        .bindPopup("<strong>" + escapeHtml(place.name) + "</strong><br>" + escapeHtml(place.note));
-      markers.push({ name: place.name, marker: marker });
+        .bindPopup(function () {
+          return popupHtml(place.name, t(place.noteKey));
+        });
+      markers.push({ name: place.name, marker: marker, place: place, soon: false });
     });
 
     if (!mini) {
       SOON.forEach(function (place) {
-        var marker = window.L.marker(place.coords, { icon: pinIcon(true), title: place.name + " (muy pronto)" })
+        var marker = window.L.marker(place.coords, { icon: pinIcon(true), title: soonTitle(place) })
           .addTo(map)
-          .bindPopup("<strong>" + escapeHtml(place.name) + "</strong><br>" + escapeHtml(place.note));
-        markers.push({ name: place.name, marker: marker });
+          .bindPopup(function () {
+            return popupHtml(place.name, t(place.noteKey));
+          });
+        markers.push({ name: place.name, marker: marker, place: place, soon: true });
       });
     }
+
+    function refreshLanguage() {
+      markers.forEach(function (item) {
+        var element = item.marker.getElement();
+        if (element) {
+          element.title = item.soon ? soonTitle(item.place) : item.place.name;
+        }
+        if (item.marker.isPopupOpen()) {
+          var markerPopup = item.marker.getPopup();
+          if (markerPopup) markerPopup.update();
+        }
+      });
+
+      if (searchPin && searchPin.isPopupOpen()) {
+        var searchPopup = searchPin.getPopup();
+        if (searchPopup) searchPopup.update();
+      }
+
+      var zoomIn = el.querySelector(".leaflet-control-zoom-in");
+      var zoomOut = el.querySelector(".leaflet-control-zoom-out");
+      if (zoomIn) {
+        zoomIn.title = t("map.zoomIn");
+        zoomIn.setAttribute("aria-label", t("map.zoomIn"));
+      }
+      if (zoomOut) {
+        zoomOut.title = t("map.zoomOut");
+        zoomOut.setAttribute("aria-label", t("map.zoomOut"));
+      }
+    }
+
+    document.addEventListener("efl:langchange", refreshLanguage);
 
     map.fitBounds(zone.getBounds(), { padding: mini ? [12, 12] : [36, 36], animate: false });
 
     if (!mini) {
-      var searchPin = null;
-
       window.EFL_COVERAGE = {
         map: map,
         isInside: function (coords) {
@@ -143,7 +198,7 @@
           map.stop();
           map.fitBounds(zone.getBounds(), { padding: [36, 36], animate: false });
         },
-        focusPlace: function (name, coords, note, soon, zoom) {
+        focusPlace: function (name, coords, soon, zoom) {
           var match = markers.filter(function (item) {
             return item.name === name;
           })[0];
@@ -165,7 +220,9 @@
 
           searchPin = window.L.marker(coords, { icon: pinIcon(soon), title: name })
             .addTo(map)
-            .bindPopup("<strong>" + escapeHtml(name) + "</strong><br>" + escapeHtml(note || ""));
+            .bindPopup(function () {
+              return popupHtml(name, t(soon ? "map.note.soon" : "map.note.inside"));
+            });
 
           map.stop();
           map.setView(coords, zoom || 12, { animate: false });

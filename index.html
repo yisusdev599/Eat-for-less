@@ -1,18 +1,18 @@
 ﻿<!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eat For Less | Tu comida favorita, por menos</title>
-  <meta name="description" content="Eat For Less conecta a tu comunidad con los mejores restaurantes locales, con precios justos y entregas rápidas. Próximo lanzamiento.">
+  <title>Eat For Less | Your favorite food, for less</title>
+  <meta name="description" content="Eat For Less connects your community with the best local restaurants, with fair prices and fast delivery. Launching soon.">
   <meta name="theme-color" content="#A4C516">
-  <meta property="og:title" content="Eat For Less | Tu comida favorita, por menos">
-  <meta property="og:description" content="Comida local, precios transparentes y entregas rápidas. Muy pronto.">
+  <meta property="og:title" content="Eat For Less | Your favorite food, for less">
+  <meta property="og:description" content="Local food, transparent prices, and fast delivery. Very soon.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://eat-for-less.vercel.app/assets/logo.jpg">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="Logo de Eat For Less">
+  <meta property="og:image:alt" content="Eat For Less logo">
   <meta name="twitter:card" content="summary">  <link rel="icon" type="image/png" href="assets/favicon.png">
 
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -25,16 +25,18 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="assets/theme.css">
   <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/i18n-data.js" defer></script>
+  <script src="assets/i18n.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <div class="announcement" id="launch-bar">
     <div class="container announcement-inner">
       <span class="live-dot" aria-hidden="true"></span>
-      <p><strong>Lanzamiento próximamente</strong> · <a href="#descargar">Sé de los primeros</a></p>
-      <button class="announcement-close" id="launch-close" type="button" aria-label="Cerrar aviso">
+      <p><strong>Launching soon</strong> · <a href="#descargar">Be one of the first</a></p>
+      <button class="announcement-close" id="launch-close" type="button" aria-label="Close notice">
         <span class="material-symbols-outlined" aria-hidden="true" translate="no">close</span>
       </button>
     </div>
@@ -42,27 +44,31 @@
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Eat For Less, inicio">
+      <a class="brand" href="index.html" aria-label="Eat For Less, home">
         <span class="brand-mark">
           <img src="assets/logo.jpg" alt="Eat For Less" width="42" height="42">
         </span>
         <span class="brand-name">eat<span>for</span>less</span>
       </a>
 
-      <nav class="nav-pill" aria-label="Navegación principal">
-        <a class="nav-link is-active" href="index.html" aria-current="page">Inicio</a>
-        <a class="nav-link" href="comoFunciona.html">Cómo funciona</a>
-        <a class="nav-link" href="Beneficios.html">Beneficios</a>
-        <a class="nav-link" href="cobertura.html">Cobertura</a>
-        <a class="nav-link" href="inforepartidor.html">Repartidores</a>
+      <nav class="nav-pill" aria-label="Main navigation">
+        <a class="nav-link is-active" href="index.html" aria-current="page">Home</a>
+        <a class="nav-link" href="comoFunciona.html">How it works</a>
+        <a class="nav-link" href="Beneficios.html">Benefits</a>
+        <a class="nav-link" href="cobertura.html">Coverage</a>
+        <a class="nav-link" href="inforepartidor.html">Drivers</a>
       </nav>
 
       <div class="header-actions">
+        <button class="lang-toggle" type="button" data-lang-toggle data-lang="en" aria-label="Switch to Spanish" hidden>
+          <span class="lang-opt" data-lang-opt="en" aria-hidden="true">EN</span>
+          <span class="lang-opt" data-lang-opt="es" aria-hidden="true">ES</span>
+        </button>
         <a class="btn btn-lime btn-sm header-cta" href="index.html#descargar">
-          <span class="btn-label">Descargar</span>
+          <span class="btn-label">Get the app</span>
           <span class="material-symbols-outlined" aria-hidden="true" translate="no">download</span>
         </a>
-        <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-drawer">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span class="material-symbols-outlined" aria-hidden="true" translate="no">menu</span>
         </button>
       </div>
@@ -70,34 +76,34 @@
   </header>
 
   <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
-  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Menú móvil">
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile menu">
     <div class="drawer-head">
-      <a class="brand" href="index.html" aria-label="Eat For Less, inicio">
+      <a class="brand" href="index.html" aria-label="Eat For Less, home">
         <span class="brand-mark">
           <img src="assets/logo.jpg" alt="" width="42" height="42">
         </span>
         <span class="brand-name">eat<span>for</span>less</span>
       </a>
-      <button class="drawer-close" id="drawer-close" type="button" aria-label="Cerrar menú">
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close menu">
         <span class="material-symbols-outlined" aria-hidden="true" translate="no">close</span>
       </button>
     </div>
 
-    <nav class="drawer-nav" aria-label="Secciones">
-      <a class="drawer-link" href="index.html" aria-current="page">Inicio <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
-      <a class="drawer-link" href="comoFunciona.html">Cómo funciona <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
-      <a class="drawer-link" href="Beneficios.html">Beneficios <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
-      <a class="drawer-link" href="cobertura.html">Cobertura <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
-      <a class="drawer-link" href="inforepartidor.html">Sé repartidor <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+    <nav class="drawer-nav" aria-label="Sections">
+      <a class="drawer-link" href="index.html" aria-current="page">Home <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="comoFunciona.html">How it works <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="Beneficios.html">Benefits <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="cobertura.html">Coverage <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
+      <a class="drawer-link" href="inforepartidor.html">Drive with us <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_outward</span></a>
     </nav>
 
     <div class="drawer-foot">
       <div class="drawer-note">
         <span class="material-symbols-outlined" aria-hidden="true" translate="no">rocket_launch</span>
-        <span>Muy pronto en App Store y Google Play. Estamos afinando los últimos detalles.</span>
+        <span>Coming soon to the App Store and Google Play. We're polishing the final details.</span>
       </div>
-      <a class="btn btn-lime btn-block" href="index.html#descargar">Descargar app</a>
-      <a class="btn btn-outline btn-block" href="inforepartidor.html">Quiero ser repartidor</a>
+      <a class="btn btn-lime btn-block" href="index.html#descargar">Download app</a>
+      <a class="btn btn-outline btn-block" href="inforepartidor.html">Become a driver</a>
     </div>
   </aside>
 
@@ -110,15 +116,15 @@
           <div class="hero-copy">
             <span class="launch-pill">
               <span class="live-dot" aria-hidden="true"></span>
-              Próximo lanzamiento
+              Coming soon
             </span>
 
             <h1 class="mt-6 text-[clamp(2.65rem,6.4vw,4.65rem)] leading-[0.98]">
-              Tu comida favorita, por <span class="highlight">mucho menos</span>.
+              Your favorite food, for <span class="highlight">so much less</span>.
             </h1>
 
             <p class="mt-6 text-[1.05rem] md:text-lg text-muted max-w-[35rem] leading-relaxed">
-              Los mejores restaurantes de tu ciudad, a domicilio y sin tarifas sorpresa. Eat For Less está llegando para que pedir rico sea fácil, rápido y justo.
+              The best restaurants in your city, delivered to your door with no surprise fees. Eat For Less is on its way to make ordering great food easy, fast, and fair.
             </p>
 
             <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3" id="descargar">
@@ -127,7 +133,7 @@
                   <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.32c.67-.82 1.12-1.96.99-3.1-.97.04-2.14.65-2.84 1.47-.61.71-1.15 1.87-1.01 2.98 1.09.08 2.19-.53 2.86-1.35z"/>
                 </svg>
                 <span>
-                  <small>Próximamente en</small>
+                  <small>Coming soon to</small>
                   <strong>App Store</strong>
                 </span>
               </button>
@@ -137,7 +143,7 @@
                   <path d="M3 20.5v-17c0-.55.33-.92.8-.92.2 0 .38.07.55.18l12.16 8.5c.4.28.5.83.22 1.23-.06.09-.14.17-.22.22L4.35 21.24c-.17.11-.35.18-.55.18-.47 0-.8-.37-.8-.92zm14.6-7.3l2.8-1.96c.55-.38.55-1.1 0-1.48l-2.8-1.96-2.5 2.7 2.5 2.7zm-3.9-2.7L4.8 3.8l7.6 8.2 1.3-1.5zm-1.3 1.5l-7.6 8.2 8.9-6.2-1.3-2z"/>
                 </svg>
                 <span>
-                  <small>Próximamente en</small>
+                  <small>Coming soon to</small>
                   <strong>Google Play</strong>
                 </span>
               </button>
@@ -146,15 +152,15 @@
             <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.82rem] font-semibold text-ink-soft">
               <span class="inline-flex items-center gap-2">
                 <span class="material-symbols-outlined text-[18px] text-brand-deep" aria-hidden="true" translate="no">verified</span>
-                Precios transparentes
+                Transparent prices
               </span>
               <span class="inline-flex items-center gap-2">
                 <span class="material-symbols-outlined text-[18px] text-brand-deep" aria-hidden="true" translate="no">storefront</span>
-                Comercio local
+                Local business
               </span>
               <span class="inline-flex items-center gap-2">
                 <span class="material-symbols-outlined text-[18px] text-brand-deep" aria-hidden="true" translate="no">support_agent</span>
-                Soporte real
+                Real support
               </span>
             </div>
           </div>
@@ -163,9 +169,9 @@
             <div class="absolute -inset-3 rounded-[38px] border border-brand/30 dots opacity-40 -z-10" aria-hidden="true"></div>
 
             <div class="media-frame media-zoom aspect-[4/5] sm:aspect-[5/5] lg:aspect-[4/4.55]" data-tilt>
-              <video autoplay muted loop playsinline preload="metadata" data-autoplay poster="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" aria-label="Comida local lista para entregar">
+              <video autoplay muted loop playsinline preload="metadata" data-autoplay poster="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" aria-label="Local food ready for delivery">
                 <source src="homevideo.mp4" type="video/mp4">
-                Tu navegador no soporta la reproducción de video.
+                Your browser does not support video playback.
               </video>
               <div class="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent pointer-events-none" aria-hidden="true"></div>
 
@@ -174,8 +180,8 @@
                   <span class="material-symbols-outlined text-[22px]" aria-hidden="true" translate="no">electric_moped</span>
                 </span>
                 <div class="flex-1 min-w-0">
-                  <p class="text-[0.8rem] font-bold text-ink">Tu pedido está en camino</p>
-                  <p class="text-[0.68rem] text-muted">Seguimiento en tiempo real</p>
+                  <p class="text-[0.8rem] font-bold text-ink">Your order is on its way</p>
+                  <p class="text-[0.68rem] text-muted">Real-time tracking</p>
                   <div class="meter mt-2"><span style="width: 72%"></span></div>
                 </div>
                 <span class="text-[0.68rem] font-bold text-brand-deep shrink-0">3 min</span>
@@ -187,14 +193,14 @@
                 <span class="material-symbols-outlined text-[19px]" aria-hidden="true" translate="no">savings</span>
               </span>
               <div>
-                <p class="text-[0.72rem] font-bold text-ink leading-tight">Precios justos</p>
-                <p class="text-[0.64rem] text-muted">Sin comisiones ocultas</p>
+                <p class="text-[0.72rem] font-bold text-ink leading-tight">Fair prices</p>
+                <p class="text-[0.64rem] text-muted">No hidden fees</p>
               </div>
             </div>
 
             <div class="rounded-2xl bg-brand text-ink px-4 py-3 absolute -right-2 sm:-right-5 bottom-24 shadow-lime hidden sm:flex items-center gap-2 animate-float-slow">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true" translate="no">location_on</span>
-              <span class="text-[0.72rem] font-extrabold">Hecho para ti</span>
+              <span class="text-[0.72rem] font-extrabold">Made for you</span>
             </div>
           </div>
         </div>
@@ -208,18 +214,18 @@
         <span class="marquee-item">Pizza</span>
         <span class="marquee-item">Sushi</span>
         <span class="marquee-item">Burgers</span>
-        <span class="marquee-item">Café</span>
-        <span class="marquee-item">Comida saludable</span>
-        <span class="marquee-item">Postres</span>
-        <span class="marquee-item">Cocina local</span>
+        <span class="marquee-item">Coffee</span>
+        <span class="marquee-item">Healthy food</span>
+        <span class="marquee-item">Desserts</span>
+        <span class="marquee-item">Local cuisine</span>
         <span class="marquee-item">Tacos</span>
         <span class="marquee-item">Pizza</span>
         <span class="marquee-item">Sushi</span>
         <span class="marquee-item">Burgers</span>
-        <span class="marquee-item">Café</span>
-        <span class="marquee-item">Comida saludable</span>
-        <span class="marquee-item">Postres</span>
-        <span class="marquee-item">Cocina local</span>
+        <span class="marquee-item">Coffee</span>
+        <span class="marquee-item">Healthy food</span>
+        <span class="marquee-item">Desserts</span>
+        <span class="marquee-item">Local cuisine</span>
       </div>
     </div>
 
@@ -227,10 +233,10 @@
     <section class="section" id="features">
       <div class="container">
         <div class="max-w-2xl reveal">
-          <span class="launch-pill">Por qué Eat For Less</span>
-          <h2 class="mt-5 text-[clamp(2rem,4.2vw,3.3rem)]">Menos letra pequeña. Más comida buena.</h2>
+          <span class="launch-pill">Why Eat For Less</span>
+          <h2 class="mt-5 text-[clamp(2rem,4.2vw,3.3rem)]">Less fine print. More great food.</h2>
           <p class="mt-4 text-muted text-[1.02rem] md:text-lg leading-relaxed">
-            Diseñamos cada paso para que pedir sea claro desde el primer toque: lo que ves es lo que pagas y tu comida llega como debe llegar.
+            We designed every step to make ordering clear from the first tap: what you see is what you pay, and your food arrives the way it should.
           </p>
         </div>
 
@@ -242,13 +248,13 @@
               </span>
               <span class="text-[0.68rem] font-bold tracking-[0.16em] text-muted">01</span>
             </div>
-            <h3 class="mt-7 text-xl">Rápido y confiable</h3>
+            <h3 class="mt-7 text-xl">Fast and reliable</h3>
             <p class="mt-3 text-[0.9rem] text-muted leading-relaxed">
-              Nuestra red de repartidores locales está pensada para que tu pedido llegue fresco, caliente y a tiempo.
+              Our network of local drivers is built so your order arrives fresh, hot, and on time.
             </p>
             <div class="mt-6 inline-flex items-center gap-2 text-[0.75rem] font-bold text-brand-deep">
               <span class="w-1.5 h-1.5 rounded-full bg-brand" aria-hidden="true"></span>
-              Seguimiento en vivo
+              Live tracking
             </div>
           </article>
 
@@ -259,13 +265,13 @@
               </span>
               <span class="text-[0.68rem] font-bold tracking-[0.16em] text-muted">02</span>
             </div>
-            <h3 class="mt-7 text-xl">Precios transparentes</h3>
+            <h3 class="mt-7 text-xl">Transparent prices</h3>
             <p class="mt-3 text-[0.9rem] text-muted leading-relaxed">
-              Sin cargos escondidos ni sorpresas al final. Comisiones justas para ti y para los restaurantes de tu barrio.
+              No hidden charges or surprises at the end. Fair fees for you and for the restaurants in your neighborhood.
             </p>
             <div class="mt-6 inline-flex items-center gap-2 text-[0.75rem] font-bold text-brand-deep">
               <span class="w-1.5 h-1.5 rounded-full bg-brand" aria-hidden="true"></span>
-              Lo que ves, pagas
+              What you see is what you pay
             </div>
           </article>
 
@@ -276,20 +282,20 @@
               </span>
               <span class="text-[0.68rem] font-bold tracking-[0.16em] text-muted">03</span>
             </div>
-            <h3 class="mt-7 text-xl">Soporte que responde</h3>
+            <h3 class="mt-7 text-xl">Support that answers</h3>
             <p class="mt-3 text-[0.9rem] text-muted leading-relaxed">
-              Personas reales detrás de cada mensaje. Si algo pasa con tu pedido, lo resolvemos contigo, no contra ti.
+              Real people behind every message. If something happens with your order, we solve it with you, not against you.
             </p>
             <div class="mt-6 inline-flex items-center gap-2 text-[0.75rem] font-bold text-brand-deep">
               <span class="w-1.5 h-1.5 rounded-full bg-brand" aria-hidden="true"></span>
-              Atención humana
+              Human care
             </div>
           </article>
         </div>
 
         <div class="mt-8 reveal">
           <a class="btn btn-outline" href="Beneficios.html">
-            Ver todos los beneficios
+            See all benefits
             <span class="material-symbols-outlined arrow" aria-hidden="true" translate="no">arrow_forward</span>
           </a>
         </div>
@@ -301,12 +307,12 @@
       <div class="container">
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div class="max-w-xl reveal">
-            <span class="launch-pill">Así de fácil</span>
-            <h2 class="mt-5 text-[clamp(2rem,4vw,3rem)]">Tres pasos. Cero complicaciones.</h2>
-            <p class="mt-4 text-muted">De tu antojo a tu puerta, sin laberintos.</p>
+            <span class="launch-pill">That easy</span>
+            <h2 class="mt-5 text-[clamp(2rem,4vw,3rem)]">Three steps. Zero complications.</h2>
+            <p class="mt-4 text-muted">From your craving to your door, no maze.</p>
           </div>
           <a class="btn btn-dark shrink-0 reveal" href="comoFunciona.html">
-            Ver el proceso completo
+            See the full process
             <span class="material-symbols-outlined arrow" aria-hidden="true" translate="no">arrow_forward</span>
           </a>
         </div>
@@ -317,10 +323,10 @@
             <div class="card p-7 relative z-10 h-full">
               <div class="flex items-center justify-between">
                 <span class="step-number">1</span>
-                <span class="text-[0.68rem] font-bold tracking-[0.16em] text-muted">DESCARGA</span>
+                <span class="text-[0.68rem] font-bold tracking-[0.16em] text-muted">DOWNLOAD</span>
               </div>
-              <h3 class="mt-6 text-xl">Baja la app</h3>
-              <p class="mt-3 text-[0.9rem] text-muted leading-relaxed">Disponible muy pronto para iOS y Android. Crea tu cuenta en segundos.</p>
+              <h3 class="mt-6 text-xl">Install the app</h3>
+              <p class="mt-3 text-[0.9rem] text-muted leading-relaxed">Available soon for iOS and Android. Create your account in seconds.</p>
             </div>
           </div>
 
@@ -329,10 +335,10 @@
             <div class="card p-7 relative z-10 h-full">
               <div class="flex items-center justify-between">
                 <span class="step-number">2</span>
-                <span class="text-[0.68rem] font-bold tracking-[0.16em] text-muted">ELIGE</span>
+                <span class="text-[0.68rem] font-bold tracking-[0.16em] text-muted">CHOOSE</span>
               </div>
-              <h3 class="mt-6 text-xl">Encuentra tu antojo</h3>
-              <p class="mt-3 text-[0.9rem] text-muted leading-relaxed">Explora restaurantes locales, compara precios y arma tu pedido en un par de toques.</p>
+              <h3 class="mt-6 text-xl">Find your craving</h3>
+              <p class="mt-3 text-[0.9rem] text-muted leading-relaxed">Explore local restaurants, compare prices, and build your order in a couple of taps.</p>
             </div>
           </div>
 
@@ -340,10 +346,10 @@
             <div class="card p-7 relative z-10 h-full">
               <div class="flex items-center justify-between">
                 <span class="step-number">3</span>
-                <span class="text-[0.68rem] font-bold tracking-[0.16em] text-muted">DISFRUTA</span>
+                <span class="text-[0.68rem] font-bold tracking-[0.16em] text-muted">ENJOY</span>
               </div>
-              <h3 class="mt-6 text-xl">Recibe y disfruta</h3>
-              <p class="mt-3 text-[0.9rem] text-muted leading-relaxed">Sigue tu pedido en tiempo real y recíbelo caliente, sin tarifas de último minuto.</p>
+              <h3 class="mt-6 text-xl">Receive and enjoy</h3>
+              <p class="mt-3 text-[0.9rem] text-muted leading-relaxed">Track your order in real time and get it hot, with no last-minute fees.</p>
             </div>
           </div>
         </div>
@@ -355,7 +361,7 @@
       <div class="container grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div class="relative order-2 lg:order-1 reveal reveal-left">
           <div class="media-frame media-zoom aspect-[4/3]">
-            <img src="https://i.postimg.cc/Y0wjYg35/pexels-mike-jones-9461606.jpg" alt="Repartidor de Eat For Less listo para salir a entregar" width="1200" height="900" loading="lazy" decoding="async">
+            <img src="https://i.postimg.cc/Y0wjYg35/pexels-mike-jones-9461606.jpg" alt="Eat For Less driver ready to head out and deliver" width="1200" height="900" loading="lazy" decoding="async">
           </div>
           <div class="glass-card rounded-2xl p-4 absolute -right-3 sm:-right-6 -bottom-5 w-[220px] shadow-lift">
             <div class="flex items-center gap-3">
@@ -363,22 +369,22 @@
                 <span class="material-symbols-outlined text-[21px]" aria-hidden="true" translate="no">account_balance_wallet</span>
               </span>
               <div>
-                <p class="text-[0.72rem] font-bold text-ink leading-tight">Pagos semanales</p>
-                <p class="text-[0.64rem] text-muted">Directo a tu cuenta</p>
+                <p class="text-[0.72rem] font-bold text-ink leading-tight">Weekly pay</p>
+                <p class="text-[0.64rem] text-muted">Straight to your account</p>
               </div>
             </div>
             <div class="mt-3 flex items-center gap-2 text-[0.66rem] font-semibold text-brand-deep">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">schedule</span>
-              Tú eliges tus horarios
+              You choose your hours
             </div>
           </div>
         </div>
 
         <div class="order-1 lg:order-2 reveal reveal-right">
-          <span class="launch-pill">Sé repartidor</span>
-          <h2 class="mt-5 text-[clamp(2rem,4.2vw,3.2rem)]">Tu ruta. Tus reglas. Tus ingresos.</h2>
+          <span class="launch-pill">Drive with us</span>
+          <h2 class="mt-5 text-[clamp(2rem,4.2vw,3.2rem)]">Your route. Your rules. Your income.</h2>
           <p class="mt-4 text-muted text-[1.02rem] leading-relaxed">
-            Conduce cuando quieras y gana lo que necesites. En Eat For Less no tienes jefes ni turnos obligatorios: tienes una app que trabaja para ti.
+            Drive whenever you want and earn what you need. At Eat For Less you have no bosses and no mandatory shifts: you have an app that works for you.
           </p>
 
           <ul class="mt-7 space-y-4">
@@ -386,30 +392,30 @@
               <span class="w-6 h-6 rounded-full bg-brand/20 text-brand-deep grid place-items-center shrink-0 mt-0.5">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">check</span>
               </span>
-              <span class="text-[0.92rem] font-medium">Horarios 100% flexibles, sin mínimos.</span>
+              <span class="text-[0.92rem] font-medium">100% flexible hours, no minimums.</span>
             </li>
             <li class="flex items-start gap-3">
               <span class="w-6 h-6 rounded-full bg-brand/20 text-brand-deep grid place-items-center shrink-0 mt-0.5">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">check</span>
               </span>
-              <span class="text-[0.92rem] font-medium">Pagos rápidos y transparentes cada semana.</span>
+              <span class="text-[0.92rem] font-medium">Fast, transparent payments every week.</span>
             </li>
             <li class="flex items-start gap-3">
               <span class="w-6 h-6 rounded-full bg-brand/20 text-brand-deep grid place-items-center shrink-0 mt-0.5">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">check</span>
               </span>
-              <span class="text-[0.92rem] font-medium">Registro en línea, sin papeleo interminable.</span>
+              <span class="text-[0.92rem] font-medium">Online sign-up, no endless paperwork.</span>
             </li>
           </ul>
 
           <div class="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <a class="btn btn-dark" href="inforepartidor.html">
-              Quiero ser repartidor
+              Become a driver
               <span class="material-symbols-outlined arrow" aria-hidden="true" translate="no">arrow_forward</span>
             </a>
             <span class="text-[0.75rem] font-semibold text-muted inline-flex items-center gap-2">
               <span class="material-symbols-outlined text-[18px] text-brand-deep" aria-hidden="true" translate="no">bolt</span>
-              Empieza en minutos
+              Get started in minutes
             </span>
           </div>
         </div>
@@ -426,20 +432,20 @@
           <div class="grid lg:grid-cols-12 gap-10 items-center relative">
             <div class="lg:col-span-7">
               <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-brand">
-                Nuestra historia
+                Our story
               </span>
-              <h2 class="mt-6 text-[clamp(2rem,4vw,3.3rem)]">Diseñado para transformar el delivery local.</h2>
+              <h2 class="mt-6 text-[clamp(2rem,4vw,3.3rem)]">Designed to transform local delivery.</h2>
               <p class="mt-5 text-[0.98rem] md:text-lg leading-relaxed text-white/70 max-w-2xl">
-                Eat For Less nació con una idea simple: conectar a la comunidad con sus restaurantes favoritos sin comisiones que inflen el precio. Traemos transparencia, velocidad y tarifas justas para clientes y comercios locales.
+                Eat For Less was born from a simple idea: connecting the community with its favorite restaurants without commissions that inflate prices. We bring transparency, speed, and fair rates for customers and local businesses.
               </p>
               <div class="mt-7 flex flex-wrap gap-3">
                 <span class="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/5 px-4 py-2.5 text-[0.75rem] font-semibold text-white/85">
                   <span class="material-symbols-outlined text-[18px] text-brand" aria-hidden="true" translate="no">verified</span>
-                  Precios justos garantizados
+                  Fair prices guaranteed
                 </span>
                 <span class="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/5 px-4 py-2.5 text-[0.75rem] font-semibold text-white/85">
                   <span class="material-symbols-outlined text-[18px] text-brand" aria-hidden="true" translate="no">storefront</span>
-                  Apoyo al comercio local
+                  Support for local businesses
                 </span>
               </div>
             </div>
@@ -451,15 +457,15 @@
                     <span class="material-symbols-outlined text-[24px]" aria-hidden="true" translate="no">favorite</span>
                   </span>
                   <div>
-                    <p class="text-sm font-bold text-white">Compromiso con la calidad</p>
-                    <p class="text-[0.72rem] text-white/55">Servicio diseñado para la comunidad</p>
+                    <p class="text-sm font-bold text-white">Commitment to quality</p>
+                    <p class="text-[0.72rem] text-white/55">Service designed for the community</p>
                   </div>
                 </div>
                 <div class="my-6 h-px bg-white/10"></div>
                 <p class="text-[0.92rem] leading-relaxed text-white/75 italic">
-                  "Queremos que disfrutar de tu comida favorita sea parte de todos los días, no un lujo ocasional."
+                  "We want enjoying your favorite food to be part of every day, not an occasional luxury."
                 </p>
-                <p class="mt-4 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-brand">Equipo Eat For Less</p>
+                <p class="mt-4 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-brand">The Eat For Less team</p>
               </div>
             </div>
           </div>
@@ -472,44 +478,44 @@
       <div class="container">
         <div class="card overflow-hidden grid lg:grid-cols-2 reveal">
           <div class="p-7 sm:p-9 lg:p-12 order-2 lg:order-1 flex flex-col justify-center">
-            <span class="launch-pill w-fit">Asóciate con nosotros</span>
-            <h2 class="mt-5 text-[clamp(1.9rem,3.6vw,2.8rem)]">Impulsa tu restaurante al siguiente nivel.</h2>
+            <span class="launch-pill w-fit">Partner with us</span>
+            <h2 class="mt-5 text-[clamp(1.9rem,3.6vw,2.8rem)]">Take your restaurant to the next level.</h2>
             <p class="mt-4 text-muted text-[0.95rem] leading-relaxed">
-              Prepara tu negocio para conectar con miles de clientes. Diseñamos un modelo enfocado en apoyar al comercio local, con tarifas claras y comisiones competitivas para cuidar tus márgenes.
+              Get your business ready to connect with thousands of customers. We designed a model focused on supporting local businesses, with clear rates and competitive commissions to protect your margins.
             </p>
 
             <div class="mt-7 grid sm:grid-cols-2 gap-3">
               <div class="rounded-2xl border border-line bg-surface-2 p-4">
                 <div class="flex items-center gap-2 text-brand-deep font-extrabold text-lg">
                   <span class="material-symbols-outlined text-[20px]" aria-hidden="true" translate="no">percent</span>
-                  Comisiones justas
+                  Fair commissions
                 </div>
-                <p class="mt-2 text-[0.78rem] text-muted leading-relaxed">Tarifas bajas pensadas para proteger tu rentabilidad.</p>
+                <p class="mt-2 text-[0.78rem] text-muted leading-relaxed">Low rates designed to protect your margins.</p>
               </div>
               <div class="rounded-2xl border border-line bg-surface-2 p-4">
                 <div class="flex items-center gap-2 text-brand-deep font-extrabold text-lg">
                   <span class="material-symbols-outlined text-[20px]" aria-hidden="true" translate="no">rocket_launch</span>
-                  Prioridad local
+                  Local priority
                 </div>
-                <p class="mt-2 text-[0.78rem] text-muted leading-relaxed">Más visibilidad para los aliados que se suman al lanzamiento.</p>
+                <p class="mt-2 text-[0.78rem] text-muted leading-relaxed">More visibility for partners who join at launch.</p>
               </div>
             </div>
 
             <div class="mt-7">
-              <a class="btn btn-dark" href="mailto:soporte@eatforless.com?subject=Interes%20en%20sumarme%20como%20Restaurante%20Aliado">
-                Quiero sumarme como aliado
+              <a class="btn btn-dark" href="mailto:soporte@eatforless.com?subject=Interested%20in%20joining%20as%20a%20Restaurant%20Partner">
+                I want to become a partner
                 <span class="material-symbols-outlined arrow" aria-hidden="true" translate="no">storefront</span>
               </a>
             </div>
-            <p class="mt-3 text-[0.72rem] text-muted">Sin compromiso. Te contamos cómo funciona antes de decidir.</p>
+            <p class="mt-3 text-[0.72rem] text-muted">No commitment. We'll explain how it works before you decide.</p>
           </div>
 
           <div class="relative order-1 lg:order-2 min-h-[300px] sm:min-h-[380px] lg:min-h-full media-zoom">
-            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Hamburguesa de un restaurante aliado" class="absolute inset-0 w-full h-full object-cover" width="1200" height="900" loading="lazy" decoding="async">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Burger from a partner restaurant" class="absolute inset-0 w-full h-full object-cover" width="1200" height="900" loading="lazy" decoding="async">
             <div class="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" aria-hidden="true"></div>
             <span class="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full bg-white/90 backdrop-blur px-4 py-2 text-[0.72rem] font-bold text-ink">
               <span class="material-symbols-outlined text-[17px] text-brand-deep" aria-hidden="true" translate="no">storefront</span>
-              Aliados locales
+              Local partners
             </span>
           </div>
         </div>
@@ -523,11 +529,11 @@
           <div class="reveal reveal-left">
             <span class="launch-pill">
               <span class="live-dot" aria-hidden="true"></span>
-              Cobertura
+              Coverage
             </span>
-            <h2 class="mt-5 text-[clamp(2rem,4.2vw,3.2rem)]">Primero Gaithersburg. Después, tu ciudad.</h2>
+            <h2 class="mt-5 text-[clamp(2rem,4.2vw,3.2rem)]">First Gaithersburg. Then, your city.</h2>
             <p class="mt-4 text-muted text-[0.98rem] leading-relaxed max-w-lg">
-              Nuestra primera zona de reparto cubre Gaithersburg, Montgomery Village, Redland y North Potomac. Consulta el mapa y verifica si llegamos a tu ciudad.
+              Our first delivery zone covers Gaithersburg, Montgomery Village, Redland, and North Potomac. Check the map and see if we reach your city.
             </p>
 
             <ul class="mt-6 space-y-3">
@@ -535,39 +541,39 @@
                 <span class="w-6 h-6 rounded-full bg-brand/20 text-brand-deep grid place-items-center shrink-0 mt-0.5">
                   <span class="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">check</span>
                 </span>
-                <span class="text-[0.9rem] font-medium">5 códigos postales activos desde el lanzamiento.</span>
+                <span class="text-[0.9rem] font-medium">5 ZIP codes active at launch.</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="w-6 h-6 rounded-full bg-brand/20 text-brand-deep grid place-items-center shrink-0 mt-0.5">
                   <span class="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">check</span>
                 </span>
-                <span class="text-[0.9rem] font-medium">Rockville, Derwood y Germantown son las siguientes.</span>
+                <span class="text-[0.9rem] font-medium">Rockville, Derwood, and Germantown are next.</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="w-6 h-6 rounded-full bg-brand/20 text-brand-deep grid place-items-center shrink-0 mt-0.5">
                   <span class="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">check</span>
                 </span>
-                <span class="text-[0.9rem] font-medium">Puedes pedir tu zona desde la página de cobertura.</span>
+                <span class="text-[0.9rem] font-medium">You can request your area from the coverage page.</span>
               </li>
             </ul>
 
             <div class="mt-7 flex flex-col sm:flex-row flex-wrap gap-3">
               <a class="btn btn-dark" href="cobertura.html">
-                Ver mapa de cobertura
+                See coverage map
                 <span class="material-symbols-outlined arrow" aria-hidden="true" translate="no">arrow_forward</span>
               </a>
-              <a class="btn btn-outline" href="cobertura.html#expansion">Próximas zonas</a>
+              <a class="btn btn-outline" href="cobertura.html#expansion">Upcoming areas</a>
             </div>
           </div>
 
           <div class="map-shell reveal reveal-right">
-            <div class="coverage-map is-mini" data-coverage-map data-mini="true" role="img" aria-label="Mapa de la zona de reparto de Eat For Less en Gaithersburg, Maryland"></div>
+            <div class="coverage-map is-mini" data-coverage-map data-mini="true" role="img" aria-label="Map of the Eat For Less delivery zone in Gaithersburg, Maryland"></div>
             <div class="map-legend" aria-hidden="true">
-              <span><span class="legend-swatch"></span> Zona activa</span>
-              <span><span class="legend-dot"></span> Ciudades</span>
+              <span><span class="legend-swatch"></span> Active area</span>
+              <span><span class="legend-dot"></span> Cities</span>
             </div>
             <a class="map-overlay-link" href="cobertura.html">
-              Abrir mapa
+              Open map
               <span class="material-symbols-outlined" aria-hidden="true" translate="no">open_in_full</span>
             </a>
           </div>
@@ -579,12 +585,12 @@
     <section class="section bg-white border-y border-line" id="faq">
       <div class="container grid lg:grid-cols-[0.82fr_1.18fr] gap-10 lg:gap-16">
         <div class="reveal">
-          <span class="launch-pill">Preguntas frecuentes</span>
-          <h2 class="mt-5 text-[clamp(2rem,4vw,3rem)]">Todo claro antes del primer pedido.</h2>
-          <p class="mt-4 text-muted text-[0.95rem] leading-relaxed">¿Te queda alguna duda? Escríbenos y te ayudamos.</p>
+          <span class="launch-pill">Frequently asked questions</span>
+          <h2 class="mt-5 text-[clamp(2rem,4vw,3rem)]">Everything clear before your first order.</h2>
+          <p class="mt-4 text-muted text-[0.95rem] leading-relaxed">Still have a question? Email us and we'll help.</p>
 
           <div class="mt-7 rounded-2xl border border-line bg-surface p-5">
-            <p class="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-muted">Soporte</p>
+            <p class="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-muted">Support</p>
             <a class="mt-2 inline-flex items-center gap-2 font-bold text-ink hover:text-brand-deep transition-colors" href="mailto:soporte@eatforless.com">
               <span class="material-symbols-outlined text-[19px] text-brand-deep" aria-hidden="true" translate="no">mail</span>
               soporte@eatforless.com
@@ -595,48 +601,48 @@
         <div class="accordion reveal" data-accordion-group>
           <div class="accordion-item" data-accordion>
             <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-1">
-              ¿Cómo realizo un pedido?
+              How do I place an order?
               <span class="accordion-icon" aria-hidden="true"><span class="material-symbols-outlined" translate="no">add</span></span>
             </button>
             <div class="accordion-panel" id="faq-1" hidden>
               <div>
-                <p class="accordion-content">Descarga la app, regístrate con tu correo o teléfono, elige tu restaurante favorito, añade los platillos al carrito y selecciona tu método de pago. En minutos tendrás tu pedido en camino.</p>
+                <p class="accordion-content">Download the app, sign up with your email or phone, choose your favorite restaurant, add dishes to your cart, and select your payment method. In minutes, your order will be on its way.</p>
               </div>
             </div>
           </div>
 
           <div class="accordion-item" data-accordion>
             <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-2">
-              ¿Qué métodos de pago aceptan?
+              What payment methods do you accept?
               <span class="accordion-icon" aria-hidden="true"><span class="material-symbols-outlined" translate="no">add</span></span>
             </button>
             <div class="accordion-panel" id="faq-2" hidden>
               <div>
-                <p class="accordion-content">Aceptamos tarjetas de crédito y débito (Visa y Mastercard) directamente desde la aplicación. Los métodos adicionales se irán habilitando después del lanzamiento.</p>
+                <p class="accordion-content">We accept credit and debit cards (Visa and Mastercard) directly in the app. Additional methods will be enabled after launch.</p>
               </div>
             </div>
           </div>
 
           <div class="accordion-item is-open" data-accordion>
             <button class="accordion-trigger" type="button" aria-expanded="true" aria-controls="faq-3">
-              ¿Cuándo estará disponible la app?
+              When will the app be available?
               <span class="accordion-icon" aria-hidden="true"><span class="material-symbols-outlined" translate="no">add</span></span>
             </button>
             <div class="accordion-panel" id="faq-3">
               <div>
-                <p class="accordion-content">Estamos afinando los últimos detalles para el lanzamiento. Déjanos tu correo en soporte@eatforless.com y serás de las primeras personas en enterarse.</p>
+                <p class="accordion-content">We're polishing the final details for launch. Leave us your email at soporte@eatforless.com and you'll be one of the first to know.</p>
               </div>
             </div>
           </div>
 
           <div class="accordion-item" data-accordion>
             <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-4">
-              ¿Cómo me registro como repartidor o restaurante?
+              How do I sign up as a driver or restaurant?
               <span class="accordion-icon" aria-hidden="true"><span class="material-symbols-outlined" translate="no">add</span></span>
             </button>
             <div class="accordion-panel" id="faq-4" hidden>
               <div>
-                <p class="accordion-content">Los registros se hacen desde las apps de Eat For Less Repartidor y Eat For Less Comercios. Crea tu cuenta, completa la verificación y empieza. Si tienes dudas, escríbenos a soporte@eatforless.com.</p>
+                <p class="accordion-content">Sign-ups happen through the Eat For Less Driver and Eat For Less Business apps. Create your account, complete verification, and get started. If you have questions, email us at soporte@eatforless.com.</p>
               </div>
             </div>
           </div>
@@ -655,18 +661,18 @@
             <div>
               <span class="inline-flex items-center gap-2 rounded-full bg-ink/10 px-4 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink">
                 <span class="live-dot" aria-hidden="true"></span>
-                Muy pronto
+                Very soon
               </span>
-              <h2 class="mt-5 text-[clamp(2.1rem,4.6vw,3.6rem)] text-ink">Sé de los primeros en probarlo.</h2>
+              <h2 class="mt-5 text-[clamp(2.1rem,4.6vw,3.6rem)] text-ink">Be one of the first to try it.</h2>
               <p class="mt-4 max-w-lg text-[0.98rem] leading-relaxed text-ink/70">
-                Estamos preparando el lanzamiento. Déjanos tu correo y te avisamos en cuanto la app esté lista para descargar.
+                We're preparing for launch. Leave us your email and we'll let you know as soon as the app is ready to download.
               </p>
               <div class="mt-7 flex flex-col sm:flex-row gap-3">
-                <a class="btn btn-dark" href="mailto:soporte@eatforless.com?subject=Quiero%20ser%20de%20los%20primeros%20en%20probar%20Eat%20For%20Less">
-                  Avísame por correo
+                <a class="btn btn-dark" href="mailto:soporte@eatforless.com?subject=I%20want%20to%20be%20one%20of%20the%20first%20to%20try%20Eat%20For%20Less">
+                  Notify me by email
                   <span class="material-symbols-outlined arrow" aria-hidden="true" translate="no">mail</span>
                 </a>
-                <a class="btn btn-outline" href="comoFunciona.html">Ver cómo funciona</a>
+                <a class="btn btn-outline" href="comoFunciona.html">See how it works</a>
               </div>
             </div>
 
@@ -676,26 +682,26 @@
                   <span class="material-symbols-outlined text-[22px]" aria-hidden="true" translate="no">rocket_launch</span>
                 </span>
                 <div>
-                  <p class="text-sm font-bold">Preparando el despegue</p>
-                  <p class="text-[0.7rem] text-white/55">Próximamente</p>
+                  <p class="text-sm font-bold">Preparing for takeoff</p>
+                  <p class="text-[0.7rem] text-white/55">Soon</p>
                 </div>
               </div>
               <div class="mt-6 space-y-3">
                 <div class="flex items-center gap-3 text-[0.82rem] text-white/75">
                   <span class="material-symbols-outlined text-[18px] text-brand" aria-hidden="true" translate="no">check_circle</span>
-                  Restaurantes locales confirmados
+                  Local restaurants confirmed
                 </div>
                 <div class="flex items-center gap-3 text-[0.82rem] text-white/75">
                   <span class="material-symbols-outlined text-[18px] text-brand" aria-hidden="true" translate="no">check_circle</span>
-                  Precios claros desde el primer día
+                  Clear prices from day one
                 </div>
                 <div class="flex items-center gap-3 text-[0.82rem] text-white/75">
                   <span class="material-symbols-outlined text-[18px] text-brand" aria-hidden="true" translate="no">check_circle</span>
-                  Soporte humano para cada pedido
+                  Human support for every order
                 </div>
               </div>
               <div class="mt-6 h-px bg-white/10"></div>
-              <p class="mt-4 text-[0.72rem] text-white/45">Sin spam. Solo el aviso de lanzamiento.</p>
+              <p class="mt-4 text-[0.72rem] text-white/45">No spam. Just the launch heads-up.</p>
             </div>
           </div>
         </div>
@@ -707,70 +713,70 @@
     <div class="container">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14">
         <div class="md:col-span-5 footer-brand">
-          <a class="brand" href="index.html" aria-label="Eat For Less, inicio">
+          <a class="brand" href="index.html" aria-label="Eat For Less, home">
             <span class="brand-mark">
               <img src="assets/logo.jpg" alt="" width="42" height="42">
             </span>
             <span class="brand-name">eat<span>for</span>less</span>
           </a>
           <p class="mt-4 max-w-sm text-[0.85rem] leading-relaxed text-white/55">
-            La plataforma de entrega gastronómica que conecta clientes, restaurantes y repartidores locales de forma justa y eficiente.
+            The food delivery platform connecting customers, restaurants, and local drivers fairly and efficiently.
           </p>
           <div class="mt-6 flex items-center gap-2.5">
-            <button class="footer-social" type="button" data-share aria-label="Compartir Eat For Less">
+            <button class="footer-social" type="button" data-share aria-label="Share Eat For Less">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true" translate="no">share</span>
             </button>
-            <a class="footer-social" href="mailto:soporte@eatforless.com" aria-label="Escribir a Eat For Less">
+            <a class="footer-social" href="mailto:soporte@eatforless.com" aria-label="Email Eat For Less">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true" translate="no">mail</span>
             </a>
           </div>
           <span class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[0.68rem] font-semibold text-white/60">
             <span class="live-dot" aria-hidden="true"></span>
-            Próximo lanzamiento
+            Coming soon
           </span>
         </div>
 
         <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
           <div>
-            <h2 class="footer-title">Navegación</h2>
+            <h2 class="footer-title">Navigation</h2>
             <ul class="space-y-3">
-              <li><a class="footer-link" href="index.html">Inicio</a></li>
-              <li><a class="footer-link" href="comoFunciona.html">Cómo funciona</a></li>
-              <li><a class="footer-link" href="Beneficios.html">Beneficios</a></li>
-              <li><a class="footer-link" href="cobertura.html">Cobertura</a></li>
-              <li><a class="footer-link" href="marca.html">Nuestra marca</a></li>
+              <li><a class="footer-link" href="index.html">Home</a></li>
+              <li><a class="footer-link" href="comoFunciona.html">How it works</a></li>
+              <li><a class="footer-link" href="Beneficios.html">Benefits</a></li>
+              <li><a class="footer-link" href="cobertura.html">Coverage</a></li>
+              <li><a class="footer-link" href="marca.html">Our brand</a></li>
             </ul>
           </div>
 
           <div>
-            <h2 class="footer-title">Únete</h2>
+            <h2 class="footer-title">Join us</h2>
             <ul class="space-y-3">
-              <li><a class="footer-link" href="inforepartidor.html">Sé repartidor</a></li>
-              <li><a class="footer-link" href="index.html#restaurantes">Restaurante aliado</a></li>
-              <li><a class="footer-link" href="mailto:soporte@eatforless.com?subject=Quiero%20ser%20de%20los%20primeros">Lista de lanzamiento</a></li>
+              <li><a class="footer-link" href="inforepartidor.html">Drive with us</a></li>
+              <li><a class="footer-link" href="index.html#restaurantes">Restaurant partner</a></li>
+              <li><a class="footer-link" href="mailto:soporte@eatforless.com?subject=I%20want%20to%20be%20one%20of%20the%20first">Launch list</a></li>
             </ul>
           </div>
 
           <div class="col-span-2 sm:col-span-1">
-            <h2 class="footer-title">Soporte</h2>
+            <h2 class="footer-title">Support</h2>
             <ul class="space-y-3">
-              <li><a class="footer-link" href="index.html#faq">Preguntas frecuentes</a></li>
-              <li><a class="footer-link" href="mailto:soporte@eatforless.com">Contacto</a></li>
-              <li><a class="footer-link" href="legal.html#terminos">Términos y condiciones</a></li>
-              <li><a class="footer-link" href="legal.html#privacidad">Privacidad</a></li>
+              <li><a class="footer-link" href="index.html#faq">Frequently asked questions</a></li>
+              <li><a class="footer-link" href="mailto:soporte@eatforless.com">Contact</a></li>
+              <li><a class="footer-link" href="legal.html#terminos">Terms and conditions</a></li>
+              <li><a class="footer-link" href="legal.html#privacidad">Privacy</a></li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-        <p class="text-[0.72rem] text-white/40">© <span data-year>2026</span> Eat For Less. Todos los derechos reservados.</p>
-        <p class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-brand">Come más. Paga menos.</p>
+        <p class="text-[0.72rem] text-white/40">© <span data-year>2026</span> Eat For Less. All rights reserved.</p>
+        <p class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-brand">Eat more. Pay less.</p>
       </div>
     </div>
   </footer>
 
-  <button class="to-top" id="to-top" type="button" aria-label="Volver arriba">
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top">
     <span class="material-symbols-outlined" aria-hidden="true" translate="no">arrow_upward</span>
   </button>
 

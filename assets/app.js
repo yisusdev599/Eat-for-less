@@ -8,6 +8,18 @@
   const root = doc.documentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const i18n = window.EFL_I18N || {
+    getLang: function () {
+      return "en";
+    },
+    t: function (key) {
+      return key;
+    }
+  };
+
+  function t(key, vars) {
+    return i18n.t(key, vars);
+  }
 
   root.classList.add("js");
 
@@ -250,8 +262,8 @@
   doc.querySelectorAll("[data-store]").forEach(function (button) {
     button.addEventListener("click", function (event) {
       event.preventDefault();
-      const store = button.getAttribute("data-store") || "la tienda";
-      showToast(store + " estará disponible muy pronto. Escríbenos y te avisamos al lanzar.");
+      const store = button.getAttribute("data-store") || t("store.fallback");
+      showToast(store + t("toast.store"));
     });
   });
 
@@ -260,7 +272,7 @@
     button.addEventListener("click", function () {
       const shareData = {
         title: document.title,
-        text: "Eat For Less — Tu comida favorita, por mucho menos.",
+        text: t("share.text"),
         url: window.location.href
       };
       if (navigator.share) {
@@ -269,13 +281,13 @@
         navigator.clipboard
           .writeText(window.location.href)
           .then(function () {
-            showToast("Enlace copiado. Compártelo con quien quieras.");
+            showToast(t("share.copied"));
           })
           .catch(function () {
-            showToast("Copia el enlace de esta página para compartirla.");
+            showToast(t("share.manual"));
           });
       } else {
-        showToast("Copia el enlace de esta página para compartirla.");
+        showToast(t("share.manual"));
       }
     });
   });
@@ -377,9 +389,6 @@
     const zoneInput = zoneForm.querySelector("input");
     const zoneButton = zoneForm.querySelector('button[type="submit"]');
     const zoneResult = doc.querySelector("[data-zone-result]");
-    const zoneDefault = zoneResult ? zoneResult.textContent.trim() : "";
-    const expansionMail =
-      "mailto:soporte@eatforless.com?subject=Quiero%20Eat%20For%20Less%20en%20mi%20ciudad&body=Hola%2C%20quiero%20sumar%20mi%20ciudad%20a%20la%20lista%20de%20expansi%C3%B3n.%0A%0ACiudad%3A";
     const zoneData = [
       { name: "Gaithersburg", coords: [39.1434, -77.2014], status: "ok" },
       { name: "Montgomery Village", coords: [39.1775, -77.1955], status: "ok" },
@@ -391,13 +400,14 @@
       { name: "Derwood", coords: [39.1170, -77.1500], status: "soon" }
     ];
     const zoneIndex = {};
+    let zoneState = { type: "default" };
 
     function normalize(value) {
       return String(value || "")
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
-        .replace(/\b(md|maryland|usa|us|estados unidos)\b/g, "")
+        .replace(/\b(md|maryland|usa|us|estados unidos|united states)\b/g, "")
         .replace(/[^a-z0-9 ]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
@@ -407,27 +417,45 @@
       zoneIndex[normalize(item.name)] = item;
     });
 
-    function setSoonMessage(prefix) {
-      zoneResult.textContent = prefix + " ";
-      const link = doc.createElement("a");
-      link.href = expansionMail;
-      link.textContent = "Escríbenos";
-      zoneResult.appendChild(link);
-      zoneResult.appendChild(
-        doc.createTextNode(" y la sumamos a la lista de expansión para avisarte en cuanto abramos.")
-      );
+    function renderZoneState() {
+      if (!zoneResult) return;
+      const state = zoneState;
+      zoneResult.classList.remove("is-ok", "is-soon");
+      if (state.type === "ok") {
+        zoneResult.classList.add("is-ok");
+        zoneResult.textContent = t("zone.ok", { name: state.name });
+      } else if (state.type === "soon") {
+        zoneResult.classList.add("is-soon");
+        const lead = state.known
+          ? t("zone.soonKnown", { name: state.name })
+          : t("zone.soonOutside", { name: state.name });
+        zoneResult.textContent = lead + " ";
+        const link = doc.createElement("a");
+        link.href = t("zone.mailto");
+        link.textContent = t("zone.soonLink");
+        zoneResult.appendChild(link);
+        zoneResult.appendChild(doc.createTextNode(t("zone.soonAfter")));
+      } else if (state.type === "loading") {
+        zoneResult.textContent = t("zone.loading", { query: state.query });
+      } else if (state.type === "tooShort") {
+        zoneResult.textContent = t("zone.tooShort");
+      } else if (state.type === "notFound") {
+        zoneResult.textContent = t("zone.notFound");
+      } else if (state.type === "error") {
+        zoneResult.textContent = t("zone.error");
+      } else {
+        zoneResult.textContent = t("zone.default");
+      }
+    }
+
+    function setZoneState(state) {
+      zoneState = state;
+      renderZoneState();
     }
 
     function focusOnMap(name, data) {
       if (!window.EFL_COVERAGE || !data.coords) return;
-
-      window.EFL_COVERAGE.focusPlace(
-        name,
-        data.coords,
-        data.status === "ok" ? "Dentro de la zona" : "Muy pronto",
-        data.status !== "ok",
-        data.zoom
-      );
+      window.EFL_COVERAGE.focusPlace(name, data.coords, data.status !== "ok", data.zoom);
     }
 
     function scrollToMap() {
@@ -452,12 +480,14 @@
       if (city && region && city !== region) {
         return city + ", " + region;
       }
-      return city || hit.display_name || "tu ciudad";
+      return city || hit.display_name || t("zone.yourCity");
     }
 
     function lookupCity(query) {
       const url =
-        "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&accept-language=es&q=" +
+        "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&accept-language=" +
+        encodeURIComponent(i18n.getLang()) +
+        "&q=" +
         encodeURIComponent(query);
       const controller = window.AbortController ? new AbortController() : null;
       const timer = controller ? window.setTimeout(function () { controller.abort(); }, 9000) : null;
@@ -487,21 +517,16 @@
       zoneResult.classList.remove("is-ok", "is-soon");
 
       if (query.length < 2) {
-        zoneResult.textContent = "Escribe tu ciudad para verificar la cobertura.";
+        setZoneState({ type: "tooShort" });
         zoneInput.focus();
         return;
       }
 
       if (known) {
         if (known.status === "ok") {
-          zoneResult.classList.add("is-ok");
-          zoneResult.textContent =
-            "¡Buenas noticias! " +
-            known.name +
-            " está dentro de nuestra zona de reparto. Eat For Less llega con el lanzamiento.";
+          setZoneState({ type: "ok", name: known.name });
         } else {
-          zoneResult.classList.add("is-soon");
-          setSoonMessage(known.name + ": muy pronto.");
+          setZoneState({ type: "soon", known: true, name: known.name });
         }
         focusOnMap(known.name, known);
         scrollToMap();
@@ -509,13 +534,12 @@
       }
 
       zoneButton.disabled = true;
-      zoneResult.textContent = 'Buscando "' + query + '"…';
+      setZoneState({ type: "loading", query: query });
 
       lookupCity(query)
         .then(function (hit) {
           if (!hit) {
-            zoneResult.textContent =
-              "No encontramos esa ciudad. Revisa el nombre o añade el estado o país, por ejemplo «Madrid, España».";
+            setZoneState({ type: "notFound" });
             return;
           }
 
@@ -525,30 +549,24 @@
           const zoom = ["country", "state", "region", "county"].indexOf(hit.addresstype) !== -1 ? 6 : 12;
 
           if (inside) {
-            zoneResult.classList.add("is-ok");
-            zoneResult.textContent =
-              "¡Buenas noticias! " +
-              label +
-              " está dentro de nuestra zona de reparto. Eat For Less llega con el lanzamiento.";
+            setZoneState({ type: "ok", name: label });
             if (window.EFL_COVERAGE) {
               const local = zoneData.filter(function (item) {
                 return item.status === "ok" && normalize(label).indexOf(normalize(item.name)) === 0;
               })[0];
-              window.EFL_COVERAGE.focusPlace(local ? local.name : label, coords, "Dentro de la zona", false, 13);
+              window.EFL_COVERAGE.focusPlace(local ? local.name : label, coords, false, 13);
             }
           } else {
-            zoneResult.classList.add("is-soon");
-            setSoonMessage("Muy pronto. Todavía no llegamos a " + label + ".");
+            setZoneState({ type: "soon", known: false, name: label });
             if (window.EFL_COVERAGE) {
-              window.EFL_COVERAGE.focusPlace(label, coords, "Muy pronto", true, zoom);
+              window.EFL_COVERAGE.focusPlace(label, coords, true, zoom);
             }
           }
 
           scrollToMap();
         })
         .catch(function () {
-          zoneResult.textContent =
-            "No pudimos buscar esa ciudad ahora. Revisa tu conexión e inténtalo de nuevo.";
+          setZoneState({ type: "error" });
         })
         .finally(function () {
           zoneButton.disabled = false;
@@ -564,19 +582,18 @@
         if (zoneInput) {
           zoneInput.value = "";
         }
-        if (zoneResult) {
-          zoneResult.classList.remove("is-ok", "is-soon");
-          zoneResult.textContent = zoneDefault;
-        }
+        setZoneState({ type: "default" });
       });
     }
+
+    doc.addEventListener("efl:langchange", renderZoneState);
   }
 
   /* ---------- Tienda: avisos de drop ---------- */
   doc.querySelectorAll("[data-merch]").forEach(function (button) {
     button.addEventListener("click", function () {
-      const product = button.getAttribute("data-merch") || "Este producto";
-      showToast(product + " estará en el primer drop. Escríbenos a soporte@eatforless.com y te avisamos.");
+      const product = button.getAttribute("data-merch") || t("merch.fallback");
+      showToast(product + t("toast.merch"));
     });
   });
 

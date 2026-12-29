@@ -438,6 +438,63 @@ body .container {
   flex-shrink: 0;
 }
 
+/* Language toggle (EN ⇄ ES) -------------------------------------- */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 42px;
+  padding: 3px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 6px 18px rgba(14, 26, 9, 0.04);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lang-toggle[hidden] {
+  display: none;
+}
+
+.lang-toggle:hover {
+  background: var(--lime-mist);
+  border-color: rgba(164, 197, 22, 0.55);
+}
+
+.lang-toggle:active {
+  transform: scale(0.97);
+}
+
+.lang-opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 100%;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-family: var(--body);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lang-toggle:hover .lang-opt {
+  color: var(--ink);
+}
+
+.lang-toggle[data-lang="en"] [data-lang-opt="en"],
+.lang-toggle[data-lang="es"] [data-lang-opt="es"] {
+  background: var(--ink);
+  color: var(--lime);
+  box-shadow: 0 4px 10px -6px rgba(14, 26, 9, 0.55);
+}
+
 /* Buttons --------------------------------------------------------- */
 .btn {
   display: inline-flex;
@@ -1685,6 +1742,55 @@ body.drawer-open {
   }
   .header-cta .material-symbols-outlined {
     font-size: 20px;
+  }
+}
+
+/* Small phones: tighten the header so brand + language + CTA + menu fit -- */
+@media (max-width: 480px) {
+  .header-inner {
+    gap: 8px;
+  }
+  .header-inner .brand {
+    gap: 8px;
+  }
+  .header-inner .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+  .header-inner .brand-name {
+    font-size: 1rem;
+  }
+  .header-actions {
+    gap: 6px;
+  }
+  .lang-toggle {
+    height: 40px;
+    padding: 2px;
+  }
+  .lang-opt {
+    min-width: 27px;
+    padding: 0 5px;
+    font-size: 0.64rem;
+  }
+  .header-cta {
+    width: 42px;
+    min-height: 42px;
+    border-radius: 13px;
+  }
+  .menu-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+  }
+  /* The store icon lives in the drawer too, so drop it from the phone header */
+  .header-actions .header-icon {
+    display: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .header-inner .brand-name {
+    display: none;
   }
 }
 
