@@ -239,6 +239,24 @@ body .container {
   background: var(--lime);
 }
 
+/* Wrap-friendly variant: if a long phrase (e.g. a translated headline) has to
+   break onto two lines, the highlight is drawn per line instead of overflowing. */
+.highlight.highlight-wrap {
+  display: inline;
+  white-space: normal;
+  background-image: linear-gradient(var(--lime), var(--lime));
+  background-repeat: no-repeat;
+  background-size: calc(100% + 0.12em) 0.32em;
+  background-position: -0.06em 84%;
+  border-radius: 0.16em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.highlight.highlight-wrap::after {
+  content: none;
+}
+
 /* Scroll progress ------------------------------------------------ */
 .scroll-progress {
   position: fixed;
